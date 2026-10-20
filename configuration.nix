@@ -1,0 +1,223 @@
+# Edit this configuration file to define what should be installed on
+# your system. Help is available in the configuration.nix(5) man page, on
+# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+
+{ pkgs, lib, ... }:
+
+{
+  imports =
+    [ ./hardware-configuration.nix
+      ./libraries.nix
+      ./apps.nix
+    ];
+
+  # Bootloader config
+  systemd.services.NetworkManager-wait-online.enable = false;
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+    kernelParams = [
+      "video=DP-3:5120x1440@240"
+    ];
+    # Boot kernel modules
+    initrd = {
+      availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
+      kernelModules = [ ];
+    };
+    kernelModules = [ "kvm-amd" ];
+    extraModulePackages = [ ];
+  };
+  hardware.amdgpu.initrd.enable = true;
+  # Secure Boot + TPM unlock
+  # TBD
+  # Boot kernel modules
+
+  # Set /tmp to tmpfs
+  boot.tmp = {
+    useTmpfs = true;
+    tmpfsSize = "16G";
+  };
+
+  # zram
+  zramSwap = {
+    enable = true;
+    priority = 100;
+  };
+
+  # Linux kernel version
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Networking
+  networking = {
+    hostName = "SERENDIPITY"; # Define your hostname.
+    # wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+    # Configure network proxy if necessary
+    # proxy.default = "http://user:password@proxy:port/";
+    # proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+
+    # Enable networking
+    networkmanager.enable = true;
+
+    # Firewall
+    firewall = {
+      # allowedTCPPorts = [ ... ];
+      # allowedUDPPorts = [ ... ];
+      # Or disable the firewall altogether.
+      # enable = false;
+      checkReversePath = false; # Needed for ProtonVPN
+    };
+  };
+
+  # Set your time zone.
+  time.timeZone = "Europe/Copenhagen";
+
+  # Select internationalisation properties.
+  i18n = {
+    defaultLocale = "en_DK.UTF-8";
+    extraLocaleSettings = {
+      LC_ADDRESS = "en_DK.UTF-8";
+      LC_IDENTIFICATION = "en_DK.UTF-8";
+      LC_MEASUREMENT = "en_DK.UTF-8";
+      LC_MONETARY = "en_DK.UTF-8";
+      LC_NAME = "en_DK.UTF-8";
+      LC_NUMERIC = "en_DK.UTF-8";
+      LC_PAPER = "en_DK.UTF-8";
+      LC_TELEPHONE = "en_DK.UTF-8";
+      LC_TIME = "en_DK.UTF-8";
+    };
+  };
+
+  # Enable the KDE Plasma Desktop Environment.
+  services = {
+    displayManager.sddm.enable = true;
+    desktopManager.plasma6.enable = true;
+    xserver = {
+      enable = true;  # Enable X11 for compatibility.
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
+  };
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    elisa
+  ];
+  # Kvantum themes
+  qt = {
+    enable = true;
+    platformTheme = "qt5ct";
+    style = "kvantum";
+  };
+  environment.variables = {
+      #QT_QPA_PLATFORMTHEME = lib.mkForce "qt5ct";
+      QT_STYLE_OVERRIDE = lib.mkForce "";
+    }; # Needed, otherwise kvantum is broken
+
+  # Extra env variables
+  environment.variables = {
+    HISTCONTROL="ignoreboth";
+    HISTSIZE=5000;
+    HISTTIMEFORMAT="%F %T ";
+  };
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users."patrik" = {
+    isNormalUser = true;
+    description = "Patrik";
+    extraGroups = [ "networkmanager" "wheel" "docker" "gamemode" "render" "video" ];
+  };
+
+  # Fonts
+  environment.systemPackages = with pkgs; [
+    intel-one-mono
+  ];
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = {
+  #   enable = true;
+  #   enableSSHSupport = true;
+  # };
+
+  # System services
+  services = {
+    openssh.enable = true;
+    nohang.enable = true;
+  };
+
+  # systemd
+  systemd = {
+    # Timers
+    timers = {
+      "monthly-backup" = {
+        enable = true;
+        description = "Runs monthly Duplicity backup";
+        wantedBy = ["timers.target"];
+        timerConfig = {
+          OnCalendar = "monthly";
+          Persistent = true;
+        };
+      };
+
+    };
+    # Services
+    services = {
+      "monthly-backup" = {
+        enable = true;
+        description = "Monthly Duplicity backup";
+        serviceConfig = {
+          Type="oneshot";
+          User="root";
+          StandardOutput="journal";
+          StandardError="journal";
+          ExecStartPre="/bin/sleep 120";
+          ExecStart="/bin/bash -c 'systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why='System backup in progress' bash -c '/home/patrik/Scripts/backup/root_backup.sh; /home/patrik/Scripts/backup/user_backup.sh''";
+          ExecStartPost="=/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
+        };
+      };
+
+    };
+  };
+
+  # Btrbk backups
+  # TBD
+
+  # Certificates
+  security.pki.certificateFiles = [
+    /home/patrik/.config/RT-AC58U.crt
+    /home/patrik/.config/TUF-AX3000.crt
+  ];
+
+  # sudoers
+  security.sudo.extraConfig = ''
+    Defaults timestamp_timeout=-1
+  '';
+
+  # Copy the NixOS configuration file and link it from the resulting system
+  # (/run/current-system/configuration.nix). This is useful in case you
+  # accidentally delete configuration.nix.
+  # system.copySystemConfiguration = true;
+
+  # This option defines the first version of NixOS you have installed on this particular machine,
+  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
+  #
+  # Most users should NEVER change this value after the initial install, for any reason,
+  # even if you've upgraded your system to a new NixOS release.
+  #
+  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
+  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
+  # to actually do that.
+  #
+  # This value being lower than the current NixOS release does NOT mean your system is
+  # out of date, out of support, or vulnerable.
+  #
+  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
+  # and migrated your data accordingly.
+  #
+  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
+  system.stateVersion = "26.05"; # Did you read the comment?
+}
