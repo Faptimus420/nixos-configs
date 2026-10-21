@@ -5,6 +5,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
@@ -12,11 +13,18 @@
     };
   };
 
-  outputs = { self, nixpkgs, lanzaboote, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, ... }: {
     # System-level
     nixosConfigurations.SERENDIPITY =
       nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+
+        specialArgs = {
+          unstable = import nixpkgs-unstable {
+            system = "x86_64-linux";
+          };
+        };  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
+
         modules = [
           ./configuration.nix
           lanzaboote.nixosModules.lanzaboote

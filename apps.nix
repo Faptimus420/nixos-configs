@@ -1,18 +1,11 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, config, ... }:
+{ pkgs, config, unstable, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
     languageserver
   ];};
-
-  unstable_channel = import (fetchTarball {
-    url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
-  }) {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config = config.nixpkgs.config;
-  };  # Unstable channel, if needed
 in {
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -24,7 +17,7 @@ in {
 
   nixpkgs.overlays = [
     (final: prev: {
-      coolercontrol = unstable_channel.coolercontrol; # A newer version of coolercontrol is needed, only available on unstable for now
+      coolercontrol = unstable.coolercontrol; # A newer version of coolercontrol is needed, only available on unstable for now
     })
   ];
   programs = {
