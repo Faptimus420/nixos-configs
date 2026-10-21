@@ -215,8 +215,8 @@
 
   # Certificates
   security.pki.certificateFiles = [
-    /home/patrik/.config/RT-AC58U.crt
-    /home/patrik/.config/TUF-AX3000.crt
+    ./assets/certs/RT-AC58U.crt
+    ./assets/certs/TUF-AX3000.crt
   ];
 
   # sudoers
