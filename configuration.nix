@@ -184,7 +184,30 @@
   };
 
   # Btrbk backups
-  # TBD
+  services.btrbk = {
+    instances = {
+      "system_drive" = {
+        onCalendar = "daily";
+        settings = {
+          timestamp_format = "long";
+          snapshot_preserve = "7d 4w 12m";
+          snapshot_preserve_min = "7d";
+          target_preserve = "7d 4w 12m";
+
+          volume."/".subvolume = {
+            "." = {
+              snapshot_dir = "snapshots/root";
+              snapshot_create = "onchange";
+            };
+            home = {
+              snapshot_dir = "snapshots/home";
+              snapshot_create = "onchange";
+            };
+          };
+        };
+      };
+    };
+  };
 
   # Certificates
   security.pki.certificateFiles = [
