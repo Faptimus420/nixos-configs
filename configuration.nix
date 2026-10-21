@@ -6,7 +6,8 @@
 
 {
   imports =
-    [ ./hardware-configuration.nix
+    [ ./nixos-label.nix
+      ./hardware-configuration.nix
       ./libraries.nix
       ./apps.nix
     ];
@@ -15,7 +16,7 @@
   systemd.services.NetworkManager-wait-online.enable = false;
   boot = {
     loader = {
-      systemd-boot.enable = true;
+      systemd-boot.enable = lib.mkForce false;  # Enable Lanzaboote for Secure Boot support
       efi.canTouchEfiVariables = true;
     };
     kernelParams = [
@@ -28,11 +29,14 @@
     };
     kernelModules = [ "kvm-amd" ];
     extraModulePackages = [ ];
+
+    # Secure Boot + TPM unlock
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
   };
   hardware.amdgpu.initrd.enable = true;
-  # Secure Boot + TPM unlock
-  # TBD
-  # Boot kernel modules
 
   # Set /tmp to tmpfs
   boot.tmp = {
