@@ -87,6 +87,26 @@
         "type": "github"
       }
     },
+    "plasma-theme-master": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781058506,
+        "narHash": "sha256-Z4Z7a6A1H05cFPLBitdqYbOU7ZCx4Qf7dxRuL2ZOoV4=",
+        "owner": "SonOfMithras",
+        "repo": "plasma-theme-master",
+        "rev": "aeb94561a03024028c70824dbbadac34caabd9b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SonOfMithras",
+        "repo": "plasma-theme-master",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -113,7 +133,8 @@
       "inputs": {
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "plasma-theme-master": "plasma-theme-master"
       }
     },
     "rust-overlay": {

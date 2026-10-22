@@ -2,8 +2,12 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, lib, ... }:
+{ pkgs, lib, plasma-theme-master, ... }:
 
+let
+  plasmaThemeMaster =
+    plasma-theme-master.packages.${pkgs.system}.default;
+in
 {
   imports =
     [ ./nixos-label.nix
@@ -183,7 +187,19 @@
           ExecStartPost="=/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
         };
       };
-
+      "plasma-theme-master" = {
+        enable = true;
+        description = "Plasma Theme Master daemon";
+        unitConfig = {
+          After = [ "graphical-session.target" ];
+          PartOf = [ "graphical-session.target" ];
+        };
+        serviceConfig = {
+          ExecStart = "${plasmaThemeMaster}/bin/plasma-theme-master daemon";
+          Restart = "on-failure";
+        };
+        wantedBy = [ "graphical-session.target" ];
+      };
     };
   };
 

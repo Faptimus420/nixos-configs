@@ -11,9 +11,14 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    plasma-theme-master = {
+      url = "github:SonOfMithras/plasma-theme-master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, plasma-theme-master, ... }: {
     # System-level
     nixosConfigurations.SERENDIPITY =
       nixpkgs.lib.nixosSystem {
@@ -22,8 +27,9 @@
         specialArgs = {
           unstable = import nixpkgs-unstable {
             system = "x86_64-linux";
-          };
-        };  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
+          };  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
+          plasma-theme-master = plasma-theme-master;
+        };
 
         modules = [
           ./configuration.nix

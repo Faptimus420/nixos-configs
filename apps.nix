@@ -1,6 +1,6 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, config, unstable, ... }:
+{ pkgs, config, unstable, plasma-theme-master, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
@@ -58,6 +58,7 @@ in {
   environment.systemPackages = with pkgs; [
     duplicity
     openrgb-with-all-plugins
+    plasma-theme-master.packages.${pkgs.system}.default
     vlc
     winboat
 
