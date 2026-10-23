@@ -31,6 +31,24 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -52,6 +70,27 @@
         "owner": "nix-community",
         "ref": "v1.2.0",
         "repo": "lanzaboote",
+        "type": "github"
+      }
+    },
+    "nixos-splash-plasma6": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1783119315,
+        "narHash": "sha256-ysgUKxa1+sn/xv3pB/slfVE4lv2ays70DbGTMrVLQ34=",
+        "owner": "nimrodium",
+        "repo": "nixos-splash-plasma6",
+        "rev": "859a79592e697a1d464afc4ba4d2948ac3f1ebbe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nimrodium",
+        "repo": "nixos-splash-plasma6",
         "type": "github"
       }
     },
@@ -132,6 +171,7 @@
     "root": {
       "inputs": {
         "lanzaboote": "lanzaboote",
+        "nixos-splash-plasma6": "nixos-splash-plasma6",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "plasma-theme-master": "plasma-theme-master"
@@ -155,6 +195,21 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
         "type": "github"
       }
     }

@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "lanzaboote-measured-boot";
+  system.nixos.label = "nixos-plasma-splash";
 }

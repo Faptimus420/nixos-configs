@@ -16,9 +16,14 @@
       url = "github:SonOfMithras/plasma-theme-master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixos-splash-plasma6 = {
+      url = "github:nimrodium/nixos-splash-plasma6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, plasma-theme-master, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, plasma-theme-master, nixos-splash-plasma6, ... }: {
     # System-level
     nixosConfigurations.SERENDIPITY =
       nixpkgs.lib.nixosSystem {
@@ -29,6 +34,7 @@
             system = "x86_64-linux";
           };  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
           plasma-theme-master = plasma-theme-master;
+          nixos-splash-plasma6 = nixos-splash-plasma6;
         };
 
         modules = [

@@ -1,6 +1,6 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, config, unstable, plasma-theme-master, ... }:
+{ pkgs, config, unstable, plasma-theme-master, nixos-splash-plasma6, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
@@ -57,6 +57,7 @@ in {
   # System packages
   environment.systemPackages = with pkgs; [
     duplicity
+    nixos-splash-plasma6.packages.${pkgs.system}.default
     openrgb-with-all-plugins
     plasma-theme-master.packages.${pkgs.system}.default
     vlc
