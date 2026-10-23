@@ -1,0 +1,31 @@
+{
+    "protocol": "wireguard",
+    "killswitch": 0,
+    "dns_custom_ips": [],
+    "ipv6": true,
+    "anonymous_crash_reports": false,
+    "features": {
+        "netshield": 2,
+        "moderate_nat": false,
+        "vpn_accelerator": true,
+        "port_forwarding": false,
+        "split_tunneling": {
+            "enabled": false,
+            "mode": "exclude",
+            "config_by_mode": {
+                "exclude": {
+                    "mode": "exclude",
+                    "app_paths": [
+                        "/usr/bin/rclone"
+                    ],
+                    "ip_ranges": []
+                },
+                "include": {
+                    "mode": "include",
+                    "app_paths": [],
+                    "ip_ranges": []
+                }
+            }
+        }
+    }
+}

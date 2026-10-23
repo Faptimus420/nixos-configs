@@ -1,0 +1,900 @@
+{
+    "editor.aiStats.enabled": true,
+    "editor.linkedEditing": true,
+    "editor.scrollBeyondLastLine": false,
+    "editor.tabCompletion": "on",
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 120,
+    "editor.find.autoFindInSelection": "multiline",
+    "editor.fontLigatures": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "always"
+    },
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "never"
+        }
+    },
+    "[r]": {
+        "editor.defaultFormatter": "REditorSupport.r"
+    },
+    "[rmd]": {
+        "editor.defaultFormatter": "REditorSupport.r"
+    },
+    "editor.minimap.autohide": "scroll",
+    "editor.acceptSuggestionOnEnter": "off",
+    "editor.suggest.localityBonus": true,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveWorkspaceFilesOnly": true,
+    "files.eol": "\n",
+    "files.hotExit": "off",
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "workbench.enableExperiments": false,
+    "workbench.tree.renderIndentGuides": "always",
+    "workbench.editor.highlightModifiedTabs": true,
+    "window.restoreFullscreen": true,
+    "accessibility.underlineLinks": true,
+    "search.searchEditor.singleClickBehaviour": "peekDefinition",
+    "extensions.autoUpdate": "on",
+    "terminal.external.windowsExec": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "terminal.integrated.confirmOnExit": "hasChildProcesses",
+    "terminal.integrated.suggest.enabled": true,
+    "remote.downloadExtensionsLocally": true,
+    "remote.defaultExtensionsIfInstalledLocally": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "REditorSupport.r",
+        "posit.shiny",
+        "mtxr.sqltools",
+        "SAS.sas-lsp",
+        "julialang.language-julia",
+        "MathWorks.language-matlab",
+        "fortran-lang.linter-gfortran",
+        "ms-vscode.cpptools",
+        "vscjava.vscode-java-pack",
+        "rust-lang.rust-analyzer",
+        "golang.Go",
+        "mads-hartmann.bash-ide-vscode",
+        "ms-toolsai.datawrangler",
+        "ms-python.black-formatter",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-danish",
+        "ms-azuretools.vscode-docker",
+        "docker.docker",
+        "james-yu.latex-workshop",
+        "ecmel.vscode-html-css"
+    ],
+    "interactiveWindow.alwaysScrollOnNewCell": false,
+    "notebook.formatOnSave.enabled": true,
+    "notebook.lineNumbers": "on",
+    "notebook.insertFinalNewline": false,
+    "chat.mcp.discovery.enabled": {
+        "claude-desktop": true
+    },
+    "inlineChat.notebookAgent": true,
+    "update.showReleaseNotes": false,
+    "telemetry.feedback.enabled": false,
+    "telemetry.telemetryLevel": "off",
+    "cSpell.allowCompoundWords": true,
+    "cSpell.enabledNotifications": {
+        "Average Word Length too Long": false,
+        "Lines too Long": false,
+        "Maximum Word Length Exceeded": false
+    },
+    "cSpell.language": "en",
+    "css.lint.float": "warning",
+    "css.lint.universalSelector": "warning",
+    "less.lint.float": "warning",
+    "less.lint.universalSelector": "warning",
+    "scss.lint.float": "warning",
+    "scss.lint.universalSelector": "warning",
+    "dataWrangler.experiments.datatypes.pyspark": true,
+    "dataWrangler.outputRenderer.columnInsights.displayByDefault": true,
+    "dataWrangler.outputRenderer.enabledTypes": {
+        "numpy.ndarray": true,
+        "polars.dataframe.frame.DataFrame": true,
+        "polars.series.series.Series": true,
+        "pyspark.sql.dataframe.DataFrame": true,
+        "pyspark.sql.connect.dataframe.DataFrame": true
+    },
+    "github.copilot.chat.anthropic.tools.websearch.enabled": true,
+    "github.copilot.chat.localeOverride": "en",
+    "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+    "powershell.codeFormatting.whitespaceInsideBrace": false,
+    "powershell.promptToUpdatePowerShell": false,
+    "jupyter.disableJupyterAutoStart": true,
+    "jupyter.experiments.enabled": false,
+    "markdown.preferredMdPathExtensionStyle": "includeExtension",
+    "merge-conflict.autoNavigateNextConflict.enabled": true,
+    "python.analysis.autoFormatStrings": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.typeEvaluation.strictParameterNoneValue": false,
+    "python.experiments.enabled": false,
+    "python.globalModuleInstallation": true,
+    "python.terminal.activateEnvironment": false,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "python-envs.alwaysUseUv": false,
+    "r.rpath.linux": "R",
+    "r.rterm.linux": "R",
+    "claudeCode.preferredLocation": "panel",
+    "editor.semanticHighlighting.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    "black-formatter.args": [
+        "--line-length=120"
+    ],
+    "terminal.integrated.fontLigatures.enabled": true,
+    "editor.semanticTokenColorCustomizations": {
+        "[Dark Modern (OLED Black)]": {
+            "enabled": true,
+            "rules": {
+                "*.declaration": {
+                    "fontStyle": "bold"
+                },
+                "*.definition": {
+                    "fontStyle": "bold"
+                },
+                "comment": {
+                    "foreground": "#808080",
+                    "fontStyle": "italic"
+                },
+                "string": {
+                    "foreground": "#be5046",
+                    "fontStyle": "italic"
+                },
+                "number": "#ff8613",
+                "keyword": {
+                    "foreground": "#cca600",
+                    "fontStyle": "bold"
+                },
+                "operator": "#cd00ff",
+                "function": "#61afef",
+                "function.declaration": {
+                    "foreground": "#61afef",
+                    "fontStyle": "bold"
+                },
+                "function.builtin": "#98c379",
+                "function.defaultLibrary": "#98c379",
+                "class.declaration": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "class": "#98c379",
+                "parameter": {
+                    "foreground": "#a9b7c6",
+                    "fontStyle": "italic"
+                },
+                "selfParameter": {
+                    "foreground": "#94558d",
+                    "fontStyle": "italic"
+                },
+                "variable.readonly": "#c678dd",
+                "decorator": {
+                    "foreground": "#bbb529",
+                    "fontStyle": "italic"
+                },
+                "magicFunction": "#6a8759",
+                "keyword:rust": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "keyword.controlFlow:rust": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "keyword.unsafe:rust": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "keyword.async:rust": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "struct:rust": "#98c379",
+                "struct.declaration:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "enum:rust": "#98c379",
+                "enum.declaration:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "union:rust": "#98c379",
+                "union.declaration:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "interface:rust": "#98c379",
+                "interface.declaration:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "typeAlias:rust": "#98c379",
+                "typeAlias.declaration:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "bold"
+                },
+                "typeParameter:rust": {
+                    "foreground": "#e5c07b",
+                    "fontStyle": "italic"
+                },
+                "builtinType:rust": "#98c379",
+                "selfTypeKeyword:rust": "#e5c07b",
+                "method:rust": "#61afef",
+                "method.declaration:rust": {
+                    "foreground": "#61afef",
+                    "fontStyle": "bold"
+                },
+                "property:rust": "#a9b7c6",
+                "enumMember:rust": "#c678dd",
+                "constParameter:rust": {
+                    "foreground": "#c678dd",
+                    "fontStyle": "italic"
+                },
+                "macro:rust": {
+                    "foreground": "#98C379",
+                    "fontStyle": "regular"
+                },
+                "attribute:rust": {
+                    "foreground": "#bbb529",
+                    "fontStyle": "italic"
+                },
+                "builtinAttribute:rust": {
+                    "foreground": "#bbb529",
+                    "fontStyle": "italic"
+                },
+                "derive:rust": {
+                    "foreground": "#bbb529",
+                    "fontStyle": "italic"
+                },
+                "selfKeyword:rust": {
+                    "foreground": "#94558d",
+                    "fontStyle": "italic"
+                },
+                "lifetime:rust": {
+                    "foreground": "#56b6c2",
+                    "fontStyle": "italic"
+                },
+                "boolean:rust": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "character:rust": {
+                    "foreground": "#be5046",
+                    "fontStyle": "italic"
+                },
+                "escapeSequence:rust": "#56b6c2",
+                "formatSpecifier:rust": "#56b6c2",
+                "arithmetic:rust": "#cd00ff",
+                "bitwise:rust": "#cd00ff",
+                "logical:rust": "#cd00ff",
+                "comparison:rust": "#cd00ff",
+                                "keyword:nix": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "operator:nix": "#cd00ff",
+                "function:nix": "#61afef",
+                "function.declaration:nix": {
+                    "foreground": "#61afef",
+                    "fontStyle": "bold"
+                },
+                "function.defaultLibrary:nix": "#98c379",
+                "variable:nix": "#a9b7c6",
+                "variable.readonly:nix": "#c678dd",
+                "parameter:nix": {
+                    "foreground": "#a9b7c6",
+                    "fontStyle": "italic"
+                },
+                "property:nix": "#a9b7c6",
+                "property.readonly:nix": "#c678dd",
+                "namespace:nix": "#98c379",
+                "string:nix": {
+                    "foreground": "#be5046",
+                    "fontStyle": "italic"
+                },
+                "number:nix": "#ff8613",
+                "boolean:nix": {
+                    "foreground": "#0ca600",
+                    "fontStyle": "bold"
+                },
+                "enumMember:nix": "#c678dd",
+                "type:nix": "#e5c07b",
+                "comment:nix": {
+                    "foreground": "#808080",
+                    "fontStyle": "italic"
+                }
+            }
+        }
+    },
+    "editor.tokenColorCustomizations": {
+        "[Dark Modern (OLED Black)]": {
+            "textMateRules": [
+                {
+                    "name": "Default text fallback",
+                    "scope": [
+                        "source",
+                        "text"
+                    ],
+                    "settings": {
+                        "foreground": "#abb2bf"
+                    }
+                },
+                {
+                    "name": "Comments fallback",
+                    "scope": [
+                        "comment",
+                        "punctuation.definition.comment"
+                    ],
+                    "settings": {
+                        "foreground": "#808080",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Strings fallback",
+                    "scope": [
+                        "string",
+                        "string.quoted"
+                    ],
+                    "settings": {
+                        "foreground": "#be5046",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Byte strings",
+                    "scope": [
+                        "string.quoted.binary"
+                    ],
+                    "settings": {
+                        "foreground": "#0448bb"
+                    }
+                },
+                {
+                    "name": "Escape sequences fallback",
+                    "scope": [
+                        "constant.character.escape"
+                    ],
+                    "settings": {
+                        "foreground": "#56b6c2"
+                    }
+                },
+                {
+                    "name": "Numbers fallback",
+                    "scope": [
+                        "constant.numeric"
+                    ],
+                    "settings": {
+                        "foreground": "#ff8613"
+                    }
+                },
+                {
+                    "name": "Keywords fallback",
+                    "scope": [
+                        "keyword",
+                        "keyword.control",
+                        "storage.modifier"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Operators fallback",
+                    "scope": [
+                        "keyword.operator"
+                    ],
+                    "settings": {
+                        "foreground": "#cd00ff"
+                    }
+                },
+                {
+                    "name": "Functions fallback",
+                    "scope": [
+                        "entity.name.function",
+                        "support.function",
+                        "meta.function-call.generic",
+                        "meta.function-call.r"
+                    ],
+                    "settings": {
+                        "foreground": "#61afef"
+                    }
+                },
+                {
+                    "name": "Classes fallback",
+                    "scope": [
+                        "entity.name.class",
+                        "support.class"
+                    ],
+                    "settings": {
+                        "foreground": "#e5c07b",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Parameters fallback",
+                    "scope": [
+                        "variable.parameter"
+                    ],
+                    "settings": {
+                        "foreground": "#a9b7c6",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "self/this fallback",
+                    "scope": [
+                        "variable.language.self",
+                        "variable.language.this",
+                        "variable.parameter.function.language.special.self"
+                    ],
+                    "settings": {
+                        "foreground": "#94558d",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Builtins fallback",
+                    "scope": [
+                        "support.function.builtin"
+                    ],
+                    "settings": {
+                        "foreground": "#98c379"
+                    }
+                },
+                {
+                    "name": "Magic methods fallback",
+                    "scope": [
+                        "support.function.magic.python",
+                        "entity.name.function.magic.python"
+                    ],
+                    "settings": {
+                        "foreground": "#6a8759"
+                    }
+                },
+                {
+                    "name": "Decorators fallback",
+                    "scope": [
+                        "entity.name.function.decorator",
+                        "meta.decorator",
+                        "punctuation.definition.decorator"
+                    ],
+                    "settings": {
+                        "foreground": "#bbb529",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "f-string braces fallback",
+                    "scope": [
+                        "punctuation.definition.template-expression",
+                        "punctuation.section.interpolation"
+                    ],
+                    "settings": {
+                        "foreground": "#be5046",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Punctuation fallback",
+                    "scope": [
+                        "punctuation.bracket",
+                        "punctuation.section",
+                        "punctuation.separator",
+                        "punctuation.terminator",
+                        "meta.brace"
+                    ],
+                    "settings": {
+                        "foreground": "#abb2bf"
+                    }
+                },
+                {
+                    "name": "Constants/readonly fallback",
+                    "scope": [
+                        "variable.other.constant"
+                    ],
+                    "settings": {
+                        "foreground": "#c678dd"
+                    }
+                },
+                {
+                    "name": "Decorator symbol fallback",
+                    "scope": [
+                        "punctuation.definition.decorator.python"
+                    ],
+                    "settings": {
+                        "foreground": "#cd00ff"
+                    }
+                },
+                {
+                    "name": "Begin colon fallback",
+                    "scope": [
+                        "punctuation.section.function.begin.python",
+                        "punctuation.section.class.begin.python",
+                        "punctuation.separator.colon.python",
+                        "punctuation.separator.annotation.python"
+                    ],
+                    "settings": {
+                        "foreground": "#cd00ff"
+                    }
+                },
+                {
+                    "name": "Format specifier fallback",
+                    "scope": [
+                        "storage.type.format.python"
+                    ],
+                    "settings": {
+                        "foreground": "#56b6c2",
+                        "fontStyle": ""
+                    }
+                },
+                {
+                    "name": "Magic variable fallback",
+                    "scope": [
+                        "support.variable.magic.python"
+                    ],
+                    "settings": {
+                        "foreground": "#6a8759"
+                    }
+                },
+                {
+                    "name": "Keyword fallback",
+                    "scope": [
+                        "storage.type.function.python",
+                        "constant.language.python",
+                        "storage.type.class.python"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Property declaration fallback",
+                    "scope": [
+                        "variable.other.property"
+                    ],
+                    "settings": {
+                        "foreground": "#A9B7C6"
+                    }
+                },
+                {
+                    "name": "Variable declaration fallback",
+                    "scope": [
+                        "variable.other.readwrite"
+                    ],
+                    "settings": {
+                        "foreground": "#A9B7C6"
+                    }
+                },
+                {
+                    "name": "Function declaration fallback fallback",
+                    "scope": [
+                        "entity.name.function.r"
+                    ],
+                    "settings": {
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Function arguments fallback",
+                    "scope": [
+                        "meta.function-call.arguments.r"
+                    ],
+                    "settings": {
+                        "foreground": "#ABB2BF",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Dollar accessor fallback",
+                    "scope": [
+                        "keyword.accessor.dollar.r"
+                    ],
+                    "settings": {
+                        "foreground": "#cd00ff"
+                    }
+                },
+                {
+                    "name": "Bracket fallback fallback",
+                    "scope": [
+                        "punctuation.section.brackets.single.end.r",
+                        "punctuation.section.brackets.single.begin.r"
+                    ],
+                    "settings": {
+                        "fontStyle": ""
+                    }
+                },
+                {
+                    "name": "Type fallback",
+                    "scope": [
+                        "support.type.python"
+                    ],
+                    "settings": {
+                        "foreground": "#e5c07b"
+                    }
+                },
+                {
+                    "name": "Rust types",
+                    "scope": [
+                        "entity.name.type.rust",
+                        "entity.name.type.struct.rust",
+                        "entity.name.type.enum.rust",
+                        "entity.name.type.trait.rust",
+                        "entity.name.type.union.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#e5c07b"
+                    }
+                },
+                {
+                    "name": "Rust primitive types",
+                    "scope": [
+                        "entity.name.type.primitive.rust",
+                        "support.type.primitive.rust",
+                        "entity.name.type.numeric.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#98c379"
+                    }
+                },
+                {
+                    "name": "Rust macros",
+                    "scope": [
+                        "entity.name.function.macro.rust",
+                        "support.macro.rust",
+                        "meta.macro.rust entity.name.function.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#bbb529",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Rust attributes",
+                    "scope": [
+                        "meta.attribute.rust",
+                        "punctuation.definition.attribute.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#bbb529",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Rust lifetimes",
+                    "scope": [
+                        "storage.modifier.lifetime.rust",
+                        "entity.name.lifetime.rust",
+                        "punctuation.definition.lifetime.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#56b6c2",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Rust enum variants / SCREAMING consts",
+                    "scope": [
+                        "entity.name.type.variant.rust",
+                        "constant.other.caps.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#c678dd"
+                    }
+                },
+                {
+                    "name": "Rust keywords",
+                    "scope": [
+                        "keyword.control.rust",
+                        "keyword.other.rust",
+                        "storage.type.rust",
+                        "storage.modifier.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Rust bool/lang constants",
+                    "scope": [
+                        "constant.language.bool.rust",
+                        "constant.language.rust"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Variable fallback",
+                    "scope": "variable",
+                    "settings": {
+                        "foreground": "#ABB2BF"
+                    }
+                },
+                                {
+                    "name": "Nix keywords",
+                    "scope": [
+                        "keyword.control.nix",
+                        "keyword.operator.nix",
+                        "storage.type.nix",
+                        "constant.language.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Nix operators",
+                    "scope": [
+                        "keyword.operator.assignment.nix",
+                        "keyword.operator.nix",
+                        "punctuation.definition.variable.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#cd00ff"
+                    }
+                },
+                {
+                    "name": "Nix strings",
+                    "scope": [
+                        "string.quoted.double.nix",
+                        "string.quoted.single.nix",
+                        "string.quoted.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#be5046",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Nix interpolation",
+                    "scope": [
+                        "punctuation.section.interpolation.begin.nix",
+                        "punctuation.section.interpolation.end.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#be5046",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Nix escape sequences",
+                    "scope": [
+                        "constant.character.escape.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#56b6c2"
+                    }
+                },
+                {
+                    "name": "Nix numbers",
+                    "scope": [
+                        "constant.numeric.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#ff8613"
+                    }
+                },
+                {
+                    "name": "Nix booleans and null",
+                    "scope": [
+                        "constant.language.boolean.nix",
+                        "constant.language.null.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#0ca600",
+                        "fontStyle": "bold"
+                    }
+                },
+                {
+                    "name": "Nix builtins",
+                    "scope": [
+                        "support.function.builtin.nix",
+                        "support.function.nix",
+                        "variable.language.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#98c379"
+                    }
+                },
+                {
+                    "name": "Nix function names",
+                    "scope": [
+                        "entity.name.function.nix",
+                        "meta.function-call.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#61afef"
+                    }
+                },
+                {
+                    "name": "Nix attribute names",
+                    "scope": [
+                        "entity.other.attribute-name.nix",
+                        "variable.other.attribute.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#a9b7c6"
+                    }
+                },
+                {
+                    "name": "Nix variables",
+                    "scope": [
+                        "variable.other.nix",
+                        "variable.other.readwrite.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#a9b7c6"
+                    }
+                },
+                {
+                    "name": "Nix comments",
+                    "scope": [
+                        "comment.line.double-dash.nix",
+                        "comment.block.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#808080",
+                        "fontStyle": "italic"
+                    }
+                },
+                {
+                    "name": "Nix paths",
+                    "scope": [
+                        "string.unquoted.path.nix",
+                        "string.path.nix"
+                    ],
+                    "settings": {
+                        "foreground": "#56b6c2"
+                    }
+                }
+            ]
+        }
+    },
+    "r.useRenvLibPath": true,
+    "r.plot.useHttpgd": true,
+    "dataWrangler.outputRenderer.enabled": true,
+    "editor.rename.enablePreview": false,
+    "http.useLocalProxyConfiguration": true,
+    "workbench.editor.empty.hint": "hidden",
+    "claudeCode.initialPermissionMode": "plan",
+    "workbench.colorTheme": "Dark Modern (OLED Black)",
+    "telemetry.editStats.enabled": false,
+    "containers.contexts.showInStatusBar": true,
+    "containers.images.checkForOutdatedImages": false,
+    "docker.lsp.telemetry": "off",
+    "docker.extension.dockerEngineAvailabilityPrompt": false,
+    "workbench.commandPalette.experimental.suggestCommands": true,
+    "workbench.browser.openLocalhostLinks": true,
+    "chat.implicitContext.suggestedContext": false,
+    "cSpell.useCustomDecorations": true,
+    "cSpell.textDecorationStyle": "wavy",
+    "cSpell.textDecorationColor": "red",
+    "git.addAICoAuthor": "chatAndAgent",
+    "r.removeLeadingComments": true,
+    "r.rpath.windows": "R.exe",
+    "workbench.editor.enablePreview": false,
+    "typescript.suggest.paths": false,
+    "javascript.suggest.paths": false,
+    "editor.inlayHints.fontSize": 10,
+    "editor.fontSize": 16,
+    "editor.fontFamily": "'Intel One Mono', monospace",
+    "editor.inlayHints.fontFamily": "'Intel One Mono', italic",
+    "rust-analyzer.check.command": "clippy",
+    "rust-analyzer.check.extraArgs": [
+        "--",
+        "-W",
+        "clippy::pedantic",
+        "#[allow(clippy::too_many_lines)]"
+    ],
+    "nix.enableLanguageServer": true,
+    "nix.serverPath": "nixd"
+}

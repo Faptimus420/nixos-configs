@@ -1,6 +1,6 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, config, unstable, plasma-theme-master, nixos-splash-plasma6, ... }:
+{ pkgs, unstable, nixos-splash-plasma6, plasma-theme-master, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
@@ -20,13 +20,19 @@ in {
       coolercontrol = unstable.coolercontrol; # A newer version of coolercontrol is needed, only available on unstable for now
     })
   ];
+
+  services.flatpak.enable = true;
+
+  # System packages and programs
   programs = {
-  # Firefox
+    # Firefox - keeping it system-level so that all users can use it, and because config is managed by Mozilla Sync anyway
     firefox = {
       enable = true;
+      nativeMessagingHosts.packages = [ pkgs.kdePackages.plasma-browser-integration ];
+      preferences."widget.use-xdg-desktop-portal.file-picker" = 1;
     };
 
-    # Steam
+    # Steam - has to be system level to work
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
@@ -44,7 +50,6 @@ in {
     };
 
     coolercontrol.enable = true;
-    git.enable = true;
   };
 
   # Docker
@@ -54,14 +59,9 @@ in {
     storageDriver = "btrfs";
   };
 
-  # System packages
   environment.systemPackages = with pkgs; [
     duplicity
-    nixos-splash-plasma6.packages.${pkgs.system}.default
     openrgb-with-all-plugins
-    plasma-theme-master.packages.${pkgs.system}.default
-    vlc
-    winboat
 
     # Haskell
     cabal-install
@@ -70,7 +70,7 @@ in {
 
     # R
     rWrapper
-    R_packages  # List defined above
+    R_packages  # List defined above - note that is is system-level, it should be base packages
 
     # Python
     conda
@@ -79,33 +79,40 @@ in {
     cargo
     clippy
     rustc
-  ];
+  ] ++ (with pkgs.kdePackages; [
+    # KDE packages
+    filelight
+    isoimagewriter
+    kate
+    kalk
+    kjournald
+    kmines
+    kolourpaint
+    ksystemlog
+    partitionmanager
+    qtwebengine
+  ]);
 
-  # User packages
-  users.users."patrik" = {
-      packages = with pkgs; [
-        calibre
-        caprine
-        linssid
-        protonvpn-gui
-        qbittorrent
-        signal-desktop
-        vscode  # I'm not defining extensions declaratively because it's annoying
-
-        # KDE packages
-        kdePackages.filelight
-        kdePackages.isoimagewriter
-        kdePackages.kate
-        kdePackages.kalk
-        kdePackages.kjournald
-        kdePackages.kmines
-        kdePackages.kolourpaint
-        kdePackages.kpmcore
-        kdePackages.ksystemlog
-        kdePackages.qtwebengine
+  # User packages and home-manager programs - configs (.nix-based and dotfile-based) are done through config-files.nix
+  home-manager.users.patrik = {
+    home.packages = with pkgs; [
+      caprine
+      linssid
+      nixos-splash-plasma6
+      plasma-theme-master
+      proton-vpn
+      qbittorrent
+      signal-desktop
+      vlc
+      winboat
     ];
-  };
 
-  # Flatpak
-  services.flatpak.enable = true;
+    programs = {
+      bash.enable = true;
+      calibre.enable = true;
+      git.enable = true;
+      home-manager.enable = true;
+      vscode.enable = true;
+    };
+  };
 }

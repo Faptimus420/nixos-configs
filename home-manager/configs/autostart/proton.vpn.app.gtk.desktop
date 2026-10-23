@@ -1,0 +1,19 @@
+[Desktop Entry]
+Categories=Network;
+Comment[en_DK]=Proton VPN GUI client
+Comment=Proton VPN GUI client
+Exec=/bin/sh -c "sleep 30; exec protonvpn-app"
+GenericName[en_DK]=
+GenericName=
+Icon=proton-vpn-logo
+MimeType=
+Name[en_DK]=Proton VPN
+Name=Proton VPN
+Path=
+StartupNotify=true
+StartupWMClass=.protonvpn-app-wrapped
+Terminal=false
+TerminalOptions=
+Type=Application
+X-KDE-SubstituteUID=false
+X-KDE-Username=

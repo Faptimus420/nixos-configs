@@ -7,6 +7,11 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,33 +22,49 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixos-splash-plasma6 = {
       url = "github:nimrodium/nixos-splash-plasma6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, plasma-theme-master, nixos-splash-plasma6, ... }: {
-    # System-level
+  outputs = inputs@{ ... }: {
     nixosConfigurations.SERENDIPITY =
-      nixpkgs.lib.nixosSystem {
+      let
         system = "x86_64-linux";
-
-        specialArgs = {
-          unstable = import nixpkgs-unstable {
-            system = "x86_64-linux";
-          };  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
-          plasma-theme-master = plasma-theme-master;
-          nixos-splash-plasma6 = nixos-splash-plasma6;
+        unstable = import inputs.nixpkgs-unstable {
+          inherit system;
         };
+        vscode-extensions = (import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+        }).nix-vscode-extensions;
+      in
+        inputs.nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit unstable;  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
+            nixos-splash-plasma6 = inputs.nixos-splash-plasma6.packages.${system}.default;
+            plasma-theme-master = inputs.plasma-theme-master.packages.${system}.default;
+            inherit vscode-extensions;
+          };
 
-        modules = [
-          ./configuration.nix
-          lanzaboote.nixosModules.lanzaboote
-        ];
-      };
-
-    # Home Manager
-    # TBD
+          modules = [
+            ./configuration.nix
+            inputs.home-manager.nixosModules.home-manager {
+              #home-manager.sharedModules = []; # Modules declared here available to Home-Manager, e.g. lanzaboote.nixosModules.lanzaboote
+              home-manager.extraSpecialArgs = {
+                inherit vscode-extensions;
+              }; # Declare any extra arguments that need to be available to modules imported in home.nix (managed by Home Manager, rather than system-wide)
+            }
+            inputs.lanzaboote.nixosModules.lanzaboote
+          ];
+        };
   };
 }

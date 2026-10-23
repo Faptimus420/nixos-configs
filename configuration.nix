@@ -2,18 +2,15 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, lib, plasma-theme-master, ... }:
+{ pkgs, lib, ... }:
 
-let
-  plasmaThemeMaster =
-    plasma-theme-master.packages.${pkgs.system}.default;
-in
 {
   imports =
-    [ ./nixos-label.nix
+    [ ./ensure-repo-exists.nix
+      ./nixos-label.nix
       ./hardware-configuration.nix
       ./libraries.nix
-      ./apps.nix
+      ./home.nix
     ];
 
   # Bootloader config
@@ -121,7 +118,7 @@ in
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     elisa
   ];
-  # Kvantum themes
+  # Kvantum themes - could, in theory, be moved to user-level home-manager, but it's buggy, and what's the point if Plasma is system-level anyway?
   qt = {
     enable = true;
     platformTheme = "qt5ct";
@@ -132,12 +129,8 @@ in
       QT_STYLE_OVERRIDE = lib.mkForce "";
     }; # Needed, otherwise kvantum is broken
 
-  # Extra env variables
-  environment.variables = {
-    HISTCONTROL="ignoreboth";
-    HISTSIZE=5000;
-    HISTTIMEFORMAT="%F %T ";
-  };
+  # Extra env variables (system-level, cross-shell)
+  #environment.variables = {};
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."patrik" = {
@@ -165,7 +158,7 @@ in
     nohang.enable = true;
   };
 
-  # systemd
+  # systemd (system-level)
   systemd = {
     # Timers
     timers = {
@@ -195,19 +188,7 @@ in
           ExecStartPost="=/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
         };
       };
-      "plasma-theme-master" = {
-        enable = true;
-        description = "Plasma Theme Master daemon";
-        unitConfig = {
-          After = [ "graphical-session.target" ];
-          PartOf = [ "graphical-session.target" ];
-        };
-        serviceConfig = {
-          ExecStart = "${plasmaThemeMaster}/bin/plasma-theme-master daemon";
-          Restart = "on-failure";
-        };
-        wantedBy = [ "graphical-session.target" ];
-      };
+
     };
   };
 

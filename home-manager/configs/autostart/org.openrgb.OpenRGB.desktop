@@ -1,0 +1,21 @@
+[Desktop Entry]
+Categories=Utility;
+Comment[en_DK]=Control RGB lighting
+Comment=Control RGB lighting
+Exec=openrgb --gui --startminimized -p /home/patrik/.config/OpenRGB/Default.orp
+GenericName[en_DK]=
+GenericName=
+Icon=org.openrgb.OpenRGB
+MimeType=
+Name[en_DK]=OpenRGB
+Name=OpenRGB
+Path=
+StartupNotify=true
+StartupWMClass=openrgb
+Terminal=false
+TerminalOptions=
+TryExec=openrgb
+Type=Application
+Version=1.5
+X-KDE-SubstituteUID=false
+X-KDE-Username=

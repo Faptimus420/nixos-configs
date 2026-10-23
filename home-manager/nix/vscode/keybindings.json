@@ -1,0 +1,83 @@
+[
+    {
+        "key": "alt+oem_minus",
+        "command": "type",
+        "when": "(editorLangId == 'r' || editorLangId == 'rmd') && editorTextFocus",
+        "args": {
+            "text": " <- "
+        }
+    },
+    {
+        "key": "ctrl+shift+m",
+        "command": "type",
+        "when": "(editorLangId == 'r' || editorLangId == 'rmd') && editorTextFocus",
+        "args": {
+            "text": " %>% "
+        }
+    },
+    {
+        "key": "alt+oem_minus",
+        "command": "workbench.action.terminal.sendSequence",
+        "when": "terminalFocus",
+        "args": {
+            "text": " <- "
+        }
+    },
+    {
+        "key": "ctrl+shift+m",
+        "command": "workbench.action.terminal.sendSequence",
+        "when": "terminalFocus",
+        "args": {
+            "text": " %>% "
+        }
+    },
+    {
+        "key": "ctrl+shift+f10",
+        "command": "r.createRTerm"
+    },
+    {
+        "key": "ctrl+shift+r",
+        "command": "editor.action.insertSnippet",
+        "args": {
+            "snippet": "# ---- $1 ----\n$0"
+        },
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd')"
+    },
+    {
+        "key": "ctrl+shift+c",
+        "command": "editor.action.commentLine",
+        "when": "editorTextFocus && (editorLangId == 'r' || editorLangId == 'rmd')"
+    },
+    {
+        "key": "alt+oem_minus",
+        "command": "type",
+        "when": "editorTextFocus && editorLangId == 'rust'",
+        "args": {
+            "text": "let "
+        }
+    },
+    {
+        "key": "alt+shift+oem_minus",
+        "command": "type",
+        "when": "editorLangId == 'rust' && editorTextFocus",
+        "args": {
+            "text": "let mut "
+        }
+    },
+    {
+        "key": "alt+.",
+        "command": "type",
+        "when": "editorLangId == 'rust' && editorTextFocus",
+        "args": {
+            "text": " -> "
+        }
+    },
+    {
+        "key": "alt+shift+.",
+        "command": "type",
+        "when": "editorLangId == 'rust' && editorTextFocus",
+        "args": {
+            "text": " => "
+        }
+    }
+]

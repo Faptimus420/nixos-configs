@@ -1,0 +1,39 @@
+[Default][Btrfs disable CoW]
+command=sudo chattr +C /path
+name=Btrfs disable CoW
+tooltip=
+
+[Default][Btrfs disable compression]
+command=sudo chattr -c /path
+name=Btrfs disable compression
+tooltip=
+
+[Default][Conda shell]
+command=conda-shell
+name=Conda shell
+tooltip=
+
+[Default][NixOS GC]
+command=sudo nix-collect-garbage -d
+name=NixOS GC
+tooltip=
+
+[Default][NixOS rebuild]
+command=sudo nixos-rebuild switch --flake /etc/nixos#SERENDIPITY
+name=NixOS rebuild
+tooltip=
+
+[Default][NixOS rollback]
+command=sudo nixos-rebuild switch --rollback --flake /etc/nixos#SERENDIPITY\n
+name=NixOS rollback
+tooltip=
+
+[Default][NixOS update]
+command=sudo nixos-rebuild switch --upgrade --flake /etc/nixos#SERENDIPITY\n
+name=NixOS update
+tooltip=
+
+[Default][Restart Plasma]
+command=plasmashell --replace &
+name=Restart Plasma
+tooltip=

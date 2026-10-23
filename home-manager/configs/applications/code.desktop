@@ -1,0 +1,29 @@
+[Desktop Entry]
+Actions=new-empty-window
+Categories=Utility;TextEditor;Development;IDE
+Comment[en_DK]=Code Editing. Redefined.
+Comment=Code Editing. Redefined.
+Exec=conda-shell code %F
+GenericName[en_DK]=Text Editor
+GenericName=Text Editor
+Icon=/home/patrik/.local/share/icons/Fluent/scalable/apps/visualstudiocode.svg
+Keywords=vscode
+MimeType=
+Name[en_DK]=Visual Studio Code
+Name=Visual Studio Code
+NoDisplay=false
+Path=
+PrefersNonDefaultGPU=false
+StartupNotify=true
+StartupWMClass=Code
+Terminal=false
+TerminalOptions=
+Type=Application
+Version=1.5
+X-KDE-SubstituteUID=false
+X-KDE-Username=
+
+[Desktop Action new-empty-window]
+Exec=conda-shell code --new-window %F
+Icon=vscode
+Name=New Empty Window

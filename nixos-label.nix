@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "nixos-plasma-splash";
+  system.nixos.label = "home-manager-setup";
 }

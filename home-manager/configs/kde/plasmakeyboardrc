@@ -1,0 +1,5 @@
+[General]
+enabledLocales=en_US,da_DK,sk_SK
+keyboardNavigationEnabled=true
+soundEnabled=true
+vibrationEnabled=false

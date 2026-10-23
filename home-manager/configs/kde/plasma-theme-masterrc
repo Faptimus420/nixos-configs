@@ -1,0 +1,11 @@
+[General]
+DayGtkTheme=
+DayKlassyPreset=
+DayKvantumTheme=Utterly-Nord-Light
+MaterialYouOverride=false
+NightGtkTheme=
+NightKlassyPreset=
+NightKvantumTheme=Utterly-Nord
+ReenableAutoOnScheduledChange=false
+SolarDayOffset=0
+SolarNightOffset=0
