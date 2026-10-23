@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "plasma-theme-master";
+  system.nixos.label = "lanzaboote-measured-boot";
 }

@@ -28,6 +28,7 @@ in
     ];
     # Boot kernel modules
     initrd = {
+      systemd.enable = true;
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [ ];
     };
@@ -38,6 +39,13 @@ in
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
+      measuredBoot = {
+        enable = true;
+        pcrs = [ 0 2 3 4 7 ];
+      };
+      configurationLimit = 4; # Measured boot asserts <= 4 generations are preserved
+      autoGenerateKeys.enable = true;
+      autoEnrollKeys.enable = true;
     };
   };
   hardware.amdgpu.initrd.enable = true;
