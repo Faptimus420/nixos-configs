@@ -174,4 +174,19 @@
   # Fingerprint scanner
   services.fprintd.enable = true;
   # TBD
+
+  services.ratbagd = {
+    enable = true;
+    # Overriding the nixpkgs package with a specific repo commit with a driver for ROCCAT Kone Aimo
+    package = pkgs.libratbag.overrideAttrs (old: {
+      version = "${old.version}-kone-aimo";
+
+      src = pkgs.fetchFromGitHub {
+        owner = "f0086";
+        repo = "libratbag";
+        rev = "8fa6e3e";
+        hash = "sha256-0WSXcXDHn6GqIMfqcwNy/q5BX+cFhmcrT+k35q9iTCE=";
+      };
+    });
+  };
 }

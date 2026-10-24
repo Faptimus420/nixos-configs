@@ -9,6 +9,7 @@
     libsForQt5.qtstyleplugin-kvantum
     nixfmt
     nixd
+    piper
     sbctl
     shellcheck
     wireguard-tools

@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "flatpaks";
+  system.nixos.label = "libratbag";
 }
