@@ -6,9 +6,9 @@ RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][1]
 ItemGeometries-2259x1271=Applet-31:48,0,336,416,0;Applet-36:1988.8,0,368,368,0;Applet-70:2290.95,960,64,64,0;Applet-68:2295.58,899.699,64,64,0;
-ItemGeometries-4096x1152=Applet-31:48,0,336,416,0;Applet-36:3632,48,368,368,0;
+ItemGeometries-4096x1152=Applet-31:48,0,336,416,0;Applet-36:3599.99,48,368,368,0;
 ItemGeometries-5120x1440=
-ItemGeometriesHorizontal=Applet-31:48,0,336,416,0;Applet-36:3632,48,368,368,0;
+ItemGeometriesHorizontal=Applet-31:48,0,336,416,0;Applet-36:3599.99,48,368,368,0;
 activityId=fa8fc473-83d9-4841-b79f-2d5ae56f3262
 formfactor=0
 immutability=1
@@ -34,10 +34,9 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][1][Applets][36][Configuration][General]
-cursorPosition=111
+cursorPosition=0
 fontSize=10
 noteId=b298ffdc-09b5-4ff5-acca-8a2ed90749
-scrollY=46
 
 [Containments][1][ConfigDialog]
 DialogHeight=630

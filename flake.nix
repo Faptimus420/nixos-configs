@@ -31,6 +31,8 @@
       url = "github:nimrodium/nixos-splash-plasma6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
   };
 
   outputs = inputs@{ ... }: {
@@ -40,11 +42,6 @@
         unstable = import inputs.nixpkgs-unstable {
           inherit system;
         };
-        vscode-extensions = (import inputs.nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [ inputs.nix-vscode-extensions.overlays.default ];
-        }).nix-vscode-extensions;
       in
         inputs.nixpkgs.lib.nixosSystem {
           inherit system;
@@ -52,18 +49,26 @@
             inherit unstable;  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
             nixos-splash-plasma6 = inputs.nixos-splash-plasma6.packages.${system}.default;
             plasma-theme-master = inputs.plasma-theme-master.packages.${system}.default;
-            inherit vscode-extensions;
           };
 
           modules = [
             ./configuration.nix
+            inputs.lanzaboote.nixosModules.lanzaboote
+
             inputs.home-manager.nixosModules.home-manager {
-              #home-manager.sharedModules = []; # Modules declared here available to Home-Manager, e.g. lanzaboote.nixosModules.lanzaboote
+              home-manager.sharedModules = [
+                inputs.flatpaks.homeModules.default
+              ]; # Modules declared here available to Home-Manager, e.g. lanzaboote.nixosModules.lanzaboote
+
               home-manager.extraSpecialArgs = {
-                inherit vscode-extensions;
+                vscode-extensions = (import inputs.nixpkgs {
+                  inherit system;
+                  config.allowUnfree = true;
+                  overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+                }).nix-vscode-extensions;
+                inherit unstable;
               }; # Declare any extra arguments that need to be available to modules imported in home.nix (managed by Home Manager, rather than system-wide)
             }
-            inputs.lanzaboote.nixosModules.lanzaboote
           ];
         };
   };

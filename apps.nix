@@ -114,5 +114,20 @@ in {
       home-manager.enable = true;
       vscode.enable = true;
     };
+
+    services = {
+      flatpak = {
+        enable = true;
+
+        remotes = {
+          flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        };
+
+        packages = [
+          "flathub:app/net.wz2100.wz2100//stable"
+          "flathub:app/io.github.aandrew_me.ytdn//stable"
+        ];
+      };
+    };
   };
 }

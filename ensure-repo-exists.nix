@@ -3,7 +3,7 @@
 {
   system.activationScripts.nixosConfigSymlink = {
     text = ''
-      REPO="~/Projects/NixOS"
+      REPO="/home/patrik/Projects/NixOS"
 
       if [ -d "$REPO" ]; then
         if [ ! -L /etc/nixos ]; then

@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "home-manager-setup";
+  system.nixos.label = "flatpaks";
 }

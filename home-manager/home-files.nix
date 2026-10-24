@@ -52,7 +52,7 @@ in
     dataFile = {  # ~/.local/share
       "applications".source = symlink "${config-repo}/applications";
       "color-schemes".source = symlink "${config-repo}/color-schemes";
-      "fonts".source = symlink "../assets/fonts";
+      "fonts".source = symlink "${config-repo}/../../assets/fonts";
       "konsole/Deafult profile.profile".source = symlink "${config-repo}/kde/Default profile.profile";
       "kxmlgui5/dolphin/doplhinui.rc".source = symlink "${config-repo}/kde/dolphinui.rc";
       "plasma_notes".source = symlink "${config-repo}/kde/plasma_notes";
