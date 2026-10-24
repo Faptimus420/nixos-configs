@@ -186,8 +186,8 @@ immutability=1
 plugin=org.kde.plasma.timer
 
 [Containments][26][Applets][61][Configuration]
-popupHeight=460
-popupWidth=620
+popupHeight=445
+popupWidth=605
 
 [Containments][26][Applets][61][Configuration][ConfigDialog]
 DialogHeight=630
@@ -230,8 +230,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=589
-popupWidth=773
+popupHeight=574
+popupWidth=758
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630

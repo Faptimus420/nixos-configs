@@ -184,8 +184,8 @@
           StandardOutput="journal";
           StandardError="journal";
           ExecStartPre="/bin/sleep 120";
-          ExecStart="/bin/bash -c 'systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why='System backup in progress' bash -c '/home/patrik/Scripts/backup/root_backup.sh; /home/patrik/Scripts/backup/user_backup.sh''";
-          ExecStartPost="=/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
+          ExecStart="/run/current-system/sw/bin/bash -c 'systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why='System backup in progress' bash -c '/home/patrik/Scripts/backup/root_backup.sh; /home/patrik/Scripts/backup/user_backup.sh''";
+          ExecStartPost="=/run/current-system/sw/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
         };
       };
 
