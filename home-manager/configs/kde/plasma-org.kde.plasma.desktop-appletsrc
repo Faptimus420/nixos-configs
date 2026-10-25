@@ -6,9 +6,9 @@ RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][1]
 ItemGeometries-2259x1271=Applet-31:48,0,336,416,0;Applet-36:1988.8,0,368,368,0;Applet-70:2290.95,960,64,64,0;Applet-68:2295.58,899.699,64,64,0;
-ItemGeometries-4096x1152=Applet-31:48,0,336,416,0;Applet-36:3599.99,48,368,368,0;
+ItemGeometries-4096x1152=Applet-31:48,0,336,416,0;Applet-36:3600,48,368,368,0;
 ItemGeometries-5120x1440=
-ItemGeometriesHorizontal=Applet-31:48,0,336,416,0;Applet-36:3599.99,48,368,368,0;
+ItemGeometriesHorizontal=Applet-31:48,0,336,416,0;Applet-36:3600,48,368,368,0;
 activityId=fa8fc473-83d9-4841-b79f-2d5ae56f3262
 formfactor=0
 immutability=1
@@ -222,8 +222,8 @@ immutability=1
 plugin=org.kde.plasma.notifications
 
 [Containments][3][Applets][35][Configuration]
-popupHeight=460
-popupWidth=620
+popupHeight=475
+popupWidth=635
 
 [Containments][3][Applets][4]
 immutability=1

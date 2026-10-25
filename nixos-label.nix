@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "libratbag";
+  system.nixos.label = "fixed-boot";
 }
