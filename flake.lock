@@ -234,7 +234,8 @@
         "nixos-splash-plasma6": "nixos-splash-plasma6",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "plasma-theme-master": "plasma-theme-master"
+        "plasma-theme-master": "plasma-theme-master",
+        "verimarkDriver": "verimarkDriver"
       }
     },
     "rust-overlay": {
@@ -270,6 +271,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "verimarkDriver": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792514415,
+        "narHash": "sha256-SymHVuJjWp8uQ3GhT6rAgWrZXjKGi6TZhfGCjfxj8Uo=",
+        "owner": "visorcraft",
+        "repo": "Kensington_VeriMark_06cb-0088",
+        "rev": "1ec056b6ba601f4327228b32741f9de244f3e7ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "visorcraft",
+        "repo": "Kensington_VeriMark_06cb-0088",
         "type": "github"
       }
     }

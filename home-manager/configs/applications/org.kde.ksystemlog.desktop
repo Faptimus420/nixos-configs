@@ -1,0 +1,18 @@
+[Desktop Entry]
+Categories=Qt;KDE;System;Monitor;
+Comment=System log viewer tool
+Exec=ksystemlog -qwindowtitle %c
+GenericName=System Log Viewer
+Icon=utilities-log-viewer
+Keywords=log;logfile;system messages;system log;kernel log;authentication log;X.org log;journald log;services logs;Event Viewer;eventvwr;eventlog;
+Name=KSystemLog
+NoDisplay=false
+Path=
+PrefersNonDefaultGPU=false
+StartupNotify=true
+Terminal=false
+TerminalOptions=
+Type=Application
+X-DocPath=ksystemlog/index.html
+X-KDE-SubstituteUID=false
+X-KDE-Username=

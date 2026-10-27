@@ -34,7 +34,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][1][Applets][36][Configuration][General]
-cursorPosition=230
+cursorPosition=89
 fontSize=10
 noteId=b298ffdc-09b5-4ff5-acca-8a2ed90749
 
@@ -93,8 +93,8 @@ immutability=1
 lastScreen=-1
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=523
-popupWidth=523
+popupHeight=538
+popupWidth=538
 wallpaperplugin=org.kde.image
 
 [Containments][26][Applets][38][Applets][39]
@@ -230,8 +230,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=589
-popupWidth=773
+popupHeight=574
+popupWidth=758
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630

@@ -33,6 +33,11 @@
     };
 
     flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
+
+    verimarkDriver = {
+      url = "github:visorcraft/Kensington_VeriMark_06cb-0088";
+      flake = false;
+    };
   };
 
   outputs = inputs@{ ... }: {
@@ -49,6 +54,7 @@
             inherit unstable;  # Declaring "unstable" as a special argument, in case I need it to install specific packages from unstable.
             nixos-splash-plasma6 = inputs.nixos-splash-plasma6.packages.${system}.default;
             plasma-theme-master = inputs.plasma-theme-master.packages.${system}.default;
+            verimarkDriver = inputs.verimarkDriver;
           };
 
           modules = [

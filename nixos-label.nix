@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "ssh";
+  system.nixos.label = "fingerprint-scanner";
 }

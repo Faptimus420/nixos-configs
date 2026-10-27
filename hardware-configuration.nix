@@ -1,5 +1,153 @@
-{ config, lib, pkgs, modulesPath, ... }:
+{ config, lib, pkgs, modulesPath, verimarkDriver, ... }:
 
+let
+  # Custom libfprint driver for Kensington VeriMark
+  libfprintVerimark = pkgs.libfprint.overrideAttrs (old: {
+    pname = "libfprint-verimark";
+
+    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pkgs.python3 ];  # Python is required to build
+
+    postPatch = (old.postPatch or "") + ''
+      mkdir -p libfprint/drivers
+      cp -r ${verimarkDriver}/drivers/validity-0088 libfprint/drivers/validity-0088
+
+      python3 - <<'PY'
+      from pathlib import Path
+      import sys, re
+
+      driver_dir = Path("libfprint/drivers/validity-0088")
+      sources = sorted(p.name for p in driver_dir.glob("*.c"))
+
+      if not sources:
+          sys.exit(f"No C sources found in {driver_dir}")
+
+      inner = Path("libfprint/meson.build")
+      text = inner.read_text()
+      anchor = "driver_sources = {\n"
+
+      if anchor not in text:
+          sys.exit(f"Could not find driver_sources in {inner}")
+
+      if "'validity_0088'" not in text:
+          entry = (
+              "    'validity_0088' : [\n"
+              + ",\n".join(
+                  f"        'drivers/validity-0088/{name}'"
+                  for name in sources
+              )
+              + "\n    ],\n"
+          )
+          text = text.replace(anchor, anchor + entry, 1)
+
+      inner.write_text(text)
+
+      outer = Path("meson.build")
+      text = outer.read_text()
+
+      helper_anchor = "driver_helper_mapping = {\n"
+      if helper_anchor not in text:
+          sys.exit(f"Could not find driver_helper_mapping in {outer}")
+
+      if "'validity_0088' : [ 'openssl' ]" not in text:
+          text = text.replace(
+              helper_anchor,
+              helper_anchor + "    'validity_0088' : [ 'openssl' ],\n",
+              1,
+          )
+
+      all_anchor = "all_drivers = default_drivers + virtual_drivers"
+      all_modified = all_anchor + " + [ 'validity_0088' ]"
+
+      if all_modified not in text:
+          if all_anchor not in text:
+              sys.exit(f"Could not find the expected all_drivers assignment in {outer}")
+          text = text.replace(all_anchor, all_modified, 1)
+
+      outer.write_text(text)
+
+      hwdb_file = Path("libfprint/fprint-list-udev-hwdb.c")
+      hwdb_text = hwdb_file.read_text()
+
+      start = hwdb_text.index(
+          "static const FpIdEntry allowlist_id_table[] = {"
+      )
+      end = hwdb_text.index("};", start)
+
+      allowlist = hwdb_text[start:end]
+
+      pattern = (
+          r"(?m)^[ \t]*\{[ \t]*\.vid[ \t]*=[ \t]*0x06cb,"
+          r"[ \t]*\.pid[ \t]*=[ \t]*0x0088[ \t]*\},[ \t]*$"
+      )
+
+      allowlist, removed = re.subn(pattern, "", allowlist, count=1)
+
+      if removed != 1:
+          sys.exit(
+              "Expected exactly one 06cb:0088 entry in "
+              "libfprint's unsupported-device allowlist"
+          )
+
+      hwdb_file.write_text(
+          hwdb_text[:start] + allowlist + hwdb_text[end:]
+      )
+
+      print("Removed 06cb:0088 from the unsupported-device allowlist")
+
+      autosuspend_file = Path("data/autosuspend.hwdb")
+      autosuspend_text = autosuspend_file.read_text()
+
+      driver_marker = "# Supported by libfprint driver validity-0088"
+
+      if driver_marker not in autosuspend_text:
+          # Remove the old entry from the generic unsupported-device section.
+          autosuspend_text, removed = re.subn(
+              r"(?m)^usb:v06CBp0088\*[ \t]*\n",
+              "",
+              autosuspend_text,
+              count=1,
+          )
+
+          if removed != 1:
+              sys.exit(
+                  "Expected exactly one old 06CB:0088 entry "
+                  "in data/autosuspend.hwdb"
+              )
+
+          # Add the entry under the custom driver's supported-device section.
+          marker = "# Supported by libfprint driver vcom5s"
+
+          if marker not in autosuspend_text:
+              sys.exit(
+                  "Could not find insertion point in data/autosuspend.hwdb"
+              )
+
+          new_entry = (
+              "# Supported by libfprint driver validity-0088\n"
+              "usb:v06CBp0088*\n"
+              " ID_AUTOSUSPEND=1\n"
+              " ID_PERSIST=0\n\n"
+          )
+
+          autosuspend_text = autosuspend_text.replace(
+              marker,
+              new_entry + marker,
+              1,
+          )
+
+          autosuspend_file.write_text(autosuspend_text)
+
+      print("Updated autosuspend metadata for validity-0088")
+
+      print("Registered validity_0088 and enabled it for -Ddrivers=all")
+      PY
+    '';
+  });
+  fprintdVerimark = pkgs.fprintd.override {
+    libfprint = libfprintVerimark;
+  };
+
+in
 {
   imports =
     [ (modulesPath + "/installer/scan/not-detected.nix") ];
@@ -172,9 +320,19 @@
   };
 
   # Fingerprint scanner
-  services.fprintd.enable = true;
-  # TBD
+  services.fprintd = {
+    enable = true;
+    package = fprintdVerimark;
+  };
+  security.pam.services = {
+    login = {
+      fprintAuth = false;
+      kwallet.enable = true;
+    };
+    sudo.fprintAuth = true;
+  };
 
+  # Mouse configuration
   services.ratbagd = {
     enable = true;
     # Overriding the nixpkgs package with a specific repo commit with a driver for ROCCAT Kone Aimo
