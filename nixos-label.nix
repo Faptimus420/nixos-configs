@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "fingerprint-scanner";
+  system.nixos.label = "config-files-replace";
 }

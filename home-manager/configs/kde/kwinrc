@@ -38,6 +38,10 @@ wobblywindowsEnabled=true
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][35ea7f1e-96e1-4b0f-8733-c310f24c1913][6406b96b-1c4f-45b8-99bd-2365b1650bbb]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][35ea7f1e-96e1-4b0f-8733-c310f24c1913][a178117a-7630-43bd-8760-b26d29484080]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
