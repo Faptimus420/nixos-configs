@@ -34,7 +34,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][1][Applets][36][Configuration][General]
-cursorPosition=0
+cursorPosition=230
 fontSize=10
 noteId=b298ffdc-09b5-4ff5-acca-8a2ed90749
 
@@ -70,8 +70,8 @@ immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][26][Applets][27][Configuration]
-popupHeight=527
-popupWidth=886
+popupHeight=542
+popupWidth=901
 
 [Containments][26][Applets][27][Configuration][Appearance]
 dateDisplayFormat=BesideTime
@@ -93,8 +93,8 @@ immutability=1
 lastScreen=-1
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=508
-popupWidth=508
+popupHeight=523
+popupWidth=523
 wallpaperplugin=org.kde.image
 
 [Containments][26][Applets][38][Applets][39]
@@ -186,8 +186,8 @@ immutability=1
 plugin=org.kde.plasma.timer
 
 [Containments][26][Applets][61][Configuration]
-popupHeight=445
-popupWidth=605
+popupHeight=460
+popupWidth=620
 
 [Containments][26][Applets][61][Configuration][ConfigDialog]
 DialogHeight=630
@@ -230,8 +230,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=574
-popupWidth=758
+popupHeight=589
+popupWidth=773
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630
@@ -287,7 +287,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][3][Applets][6][Configuration][General]
-launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/dp3612dywpap8nxjlxn6yx1hs6hghh4f-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
+launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/xh48vmkj27xq14ayc55mvcv03330klr4-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
 
 [Containments][3][Applets][60]
 immutability=1

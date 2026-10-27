@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "fixed-boot";
+  system.nixos.label = "ssh";
 }

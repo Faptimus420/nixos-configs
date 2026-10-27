@@ -6,8 +6,7 @@
 
 {
   imports =
-    [ ./ensure-repo-exists.nix
-      ./nixos-label.nix
+    [ ./nixos-label.nix
       ./hardware-configuration.nix
       ./libraries.nix
       ./home.nix
@@ -154,8 +153,7 @@
 
   # System services
   services = {
-    openssh.enable = true;
-    nohang.enable = true;
+    nohang.enable = true; # nohang OOM killer
   };
 
   # systemd (system-level)
@@ -218,10 +216,55 @@
     };
   };
 
+  # SSH
+  # Server
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    ports = [ 42069 ];
+    settings = {
+      PasswordAuthentication = false;
+      AllowUsers = [ "patrik" ];
+      MaxAuthTries = 3;
+      X11Forwarding = true;
+      PermitRootLogin = "no";
+    };
+  };
+  users.users."patrik".openssh.authorizedKeys.keyFiles = [
+    ./assets/keys/HALCYON.pub
+  ];
+  # Client
+  programs.ssh = {
+    forwardX11 = true;
+    extraConfig = ''
+      Host DISKSTATION
+        Hostname REDACTED
+        User REDACTED
+        IdentityFile /home/patrik/.ssh/DISKSTATION
+        Port REDACTED
+        PasswordAuthentication yes
+
+      Host TUF-AX3000
+        Hostname REDACTED
+        User REDACTED
+        IdentityFile /home/patrik/.ssh/routers
+        Port REDACTED
+        PasswordAuthentication no
+
+      Host RT-AC58U
+        Hostname REDACTED
+        User REDACTED
+        IdentityFile /home/patrik/.ssh/routers
+        Port REDACTED
+        PasswordAuthentication no
+    '';
+  };
+
   # Certificates
   security.pki.certificateFiles = [
     ./assets/certs/RT-AC58U.crt
     ./assets/certs/TUF-AX3000.crt
+    ./assets/certs/DISKSTATION.pem
   ];
 
   # sudoers
