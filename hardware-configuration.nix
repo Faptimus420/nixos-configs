@@ -1,7 +1,7 @@
 { config, lib, pkgs, modulesPath, verimarkDriver, ... }:
 
 let
-  # Custom libfprint driver for Kensington VeriMark
+  # AWAITING: Custom libfprint driver for Kensington VeriMark
   libfprintVerimark = pkgs.libfprint.overrideAttrs (old: {
     pname = "libfprint-verimark";
 
@@ -335,7 +335,7 @@ in
   # Mouse configuration
   services.ratbagd = {
     enable = true;
-    # Overriding the nixpkgs package with a specific repo commit with a driver for ROCCAT Kone Aimo
+    # AWAITING: Overriding the nixpkgs package with a specific repo commit with a driver for ROCCAT Kone Aimo
     package = pkgs.libratbag.overrideAttrs (old: {
       version = "${old.version}-kone-aimo";
 

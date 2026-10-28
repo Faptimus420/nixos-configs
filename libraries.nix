@@ -9,9 +9,11 @@
     libsForQt5.qtstyleplugin-kvantum
     nixfmt
     nixd
+    nodejs-slim
     piper
     sbctl
     shellcheck
+    uv
     wireguard-tools
   ];
 }

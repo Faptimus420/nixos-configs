@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "config-files-replace";
+  system.nixos.label = "claude";
 }

@@ -3,7 +3,7 @@
 {
   #programs.vscode.profiles.default
   programs.vscode.profiles.default = {
-    #keybindings = ./vscode/keybindings.json; # 26.05 has a JSON parsing bug
+    #keybindings = ./vscode/keybindings.json; # AWAITING: 26.05 has a JSON parsing bug
     #userSettings = ./vscode/settings.json;
     keybindings = builtins.fromJSON (builtins.readFile ./vscode/keybindings.json);
     userSettings = builtins.fromJSON (builtins.readFile ./vscode/settings.json);
@@ -37,6 +37,7 @@
       ms-vscode-remote.remote-ssh-edit
       ms-vscode.remote-explorer
       rust-lang.rust-analyzer
+      anthropic.claude-code
     ];
   };
 }

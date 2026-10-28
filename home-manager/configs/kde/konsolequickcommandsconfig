@@ -14,22 +14,32 @@ name=Conda shell
 tooltip=
 
 [Default][NixOS GC]
-command=sudo nix-collect-garbage -d
+command=sudo nix-collect-garbage -d\nfind /home/patrik -depth -name '*.xdgbackup' -exec rm -rf -- {} +
 name=NixOS GC
 tooltip=
 
+[Default][NixOS GC (keep 2)]
+command=sudo nix-env --delete-generations +2 --profile /nix/var/nix/profiles/system\nsudo nix-collect-garbage\nfind /home/patrik -depth -name '*.xdgbackup' -exec rm -rf -- {} +
+name=NixOS GC (keep 2)
+tooltip=
+
+[Default][NixOS list generations]
+command=nixos-rebuild list-generations\n
+name=NixOS list generations
+tooltip=
+
 [Default][NixOS rebuild]
-command=sudo nixos-rebuild switch --flake /etc/nixos#SERENDIPITY
+command=nixos-rebuild switch --sudo --flake /etc/nixos#SERENDIPITY
 name=NixOS rebuild
 tooltip=
 
 [Default][NixOS rollback]
-command=sudo nixos-rebuild switch --rollback --flake /etc/nixos#SERENDIPITY\n
+command=nixos-rebuild switch --sudo --rollback --flake /etc/nixos#SERENDIPITY\n
 name=NixOS rollback
 tooltip=
 
 [Default][NixOS update]
-command=sudo nixos-rebuild switch --upgrade --flake /etc/nixos#SERENDIPITY\n
+command=(\n  set -e\n  cd /home/patrik/Projects/NixOS\n  backup=$(mktemp) \n  cp "nixos-label.nix" "$backup"\n  trap 'cp "$backup" "nixos-label.nix"' EXIT\n  printf '{...}: {system.nixos.label = "updates";}' > "nixos-label.nix"\n  nix flake update\n  nixos-rebuild boot --sudo --flake /etc/nixos#SERENDIPITY\n)
 name=NixOS update
 tooltip=
 

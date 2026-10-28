@@ -43,7 +43,7 @@ immutability=1
 plugin=org.kde.plasma.notes
 
 [Containments][1][Applets][68][Configuration][General]
-cursorPosition=62
+cursorPosition=96
 fontSize=12
 noteId=f00deb6f-edf2-4032-bd5e-d78e2c3a83
 
@@ -79,8 +79,8 @@ immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][26][Applets][27][Configuration]
-popupHeight=557
-popupWidth=916
+popupHeight=587
+popupWidth=946
 
 [Containments][26][Applets][27][Configuration][Appearance]
 dateDisplayFormat=BesideTime
@@ -102,8 +102,8 @@ immutability=1
 lastScreen=-1
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=553
-popupWidth=553
+popupHeight=538
+popupWidth=538
 wallpaperplugin=org.kde.image
 
 [Containments][26][Applets][38][Applets][39]
@@ -195,8 +195,8 @@ immutability=1
 plugin=org.kde.plasma.timer
 
 [Containments][26][Applets][61][Configuration]
-popupHeight=475
-popupWidth=635
+popupHeight=490
+popupWidth=650
 
 [Containments][26][Applets][61][Configuration][ConfigDialog]
 DialogHeight=630
@@ -231,16 +231,16 @@ immutability=1
 plugin=org.kde.plasma.notifications
 
 [Containments][3][Applets][35][Configuration]
-popupHeight=475
-popupWidth=635
+popupHeight=505
+popupWidth=665
 
 [Containments][3][Applets][4]
 immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=574
-popupWidth=758
+popupHeight=589
+popupWidth=773
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630
@@ -296,7 +296,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][3][Applets][6][Configuration][General]
-launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/xh48vmkj27xq14ayc55mvcv03330klr4-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
+launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/d4hr22dc4n21yhsfc9hzhmawy7vy04q2-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
 
 [Containments][3][Applets][60]
 immutability=1

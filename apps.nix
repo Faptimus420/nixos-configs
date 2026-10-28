@@ -17,7 +17,14 @@ in {
 
   nixpkgs.overlays = [
     (final: prev: {
-      coolercontrol = unstable.coolercontrol; # A newer version of coolercontrol is needed, only available on unstable for now
+      coolercontrol = unstable.coolercontrol; # AWAITING: A newer version of coolercontrol is needed, only available on unstable for now
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (pyfinal: pyprev: {
+          fastmcp = pyprev.fastmcp.overridePythonAttrs (old: {
+            doCheck = false;
+          });
+        })
+      ];  # AWAITING: Overriding tests for the Python fastmcp package, needed by mcp-nixos, as there seems to be a bug at the moment preventing update
     })
   ];
 
@@ -60,6 +67,7 @@ in {
   };
 
   environment.systemPackages = with pkgs; [
+    bash-language-server
     duplicity
     openrgb-with-all-plugins
 
@@ -69,7 +77,6 @@ in {
     ghc
 
     # R
-    rWrapper
     R_packages  # List defined above - note that is is system-level, it should be base packages
 
     # Python
@@ -79,6 +86,7 @@ in {
     cargo
     clippy
     rustc
+    rust-analyzer
   ] ++ (with pkgs.kdePackages; [
     # KDE packages
     filelight
@@ -110,6 +118,7 @@ in {
     programs = {
       bash.enable = true;
       calibre.enable = true;
+      claude-code.enable = true;
       git.enable = true;
       home-manager.enable = true;
       vscode.enable = true;
