@@ -6,6 +6,6 @@ MaterialYouOverride=false
 NightGtkTheme=
 NightKlassyPreset=
 NightKvantumTheme=Utterly-Nord
-ReenableAutoOnScheduledChange=false
+ReenableAutoOnScheduledChange=true
 SolarDayOffset=0
 SolarNightOffset=0

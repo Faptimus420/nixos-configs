@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "claude";
+  system.nixos.label = "duplicity-backup-fix";
 }

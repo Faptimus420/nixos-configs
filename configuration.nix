@@ -160,15 +160,7 @@
   systemd = {
     # Timers
     timers = {
-      "monthly-backup" = {
-        enable = true;
-        description = "Runs monthly Duplicity backup";
-        wantedBy = ["timers.target"];
-        timerConfig = {
-          OnCalendar = "monthly";
-          Persistent = true;
-        };
-      };
+      "monthly-backup".timerConfig.Persistent = true;
 
     };
     # Services
@@ -176,15 +168,32 @@
       "monthly-backup" = {
         enable = true;
         description = "Monthly Duplicity backup";
+        startAt = "monthly";
+        wants = [ "network-online.target" ];
+        path = with pkgs; [ bash coreutils systemd duplicity gnupg ];
+        environment.HOME = "/root";
         serviceConfig = {
           Type="oneshot";
           User="root";
           StandardOutput="journal";
           StandardError="journal";
-          ExecStartPre="/bin/sleep 120";
-          ExecStart="/run/current-system/sw/bin/bash -c 'systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why='System backup in progress' bash -c '/home/patrik/Scripts/backup/root_backup.sh; /home/patrik/Scripts/backup/user_backup.sh''";
-          ExecStartPost="=/run/current-system/sw/bin/bash -c 'start_time=$(systemctl show monthly-backup --property=ActiveEnterTimestamp --value | xargs -I {} date -d '{}' '+%%Y-%%m-%%d %%H:%%M:%%S'); journalctl --since '$start_time' --grep='shutdown.*inhibited' --quiet && systemctl poweroff'";
+          ExecStartPre="/run/current-system/sw/bin/sleep 120";
         };
+        unitConfig = {
+          RequiresMountsFor = "/media/BackupDisk";
+        };
+        script = ''
+          start_time=$(date '+%Y-%m-%d %H:%M:%S')
+          status=0
+
+          systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why="System backup in progress" bash -c '/home/patrik/Scripts/backup/home_backup.sh' || status=$?
+
+          if journalctl --since "$start_time" --grep='shutdown.*inhibited' --quiet; then
+            systemctl poweroff
+          fi
+
+          exit $status
+        '';
       };
 
     };

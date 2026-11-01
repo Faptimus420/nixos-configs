@@ -37,7 +37,7 @@ Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cur
 ToolButtonStyle=IconOnly
 
 [UiSettings]
-ColorScheme=UtterlyNordLight
+ColorScheme=UtterlyNord
 
 [VersionControl]
 enabledPlugins=Git

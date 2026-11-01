@@ -5,10 +5,10 @@ RightButton;NoModifier=org.kde.contextmenu
 RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][1]
-ItemGeometries-2259x1271=Applet-31:48,0,336,416,0;Applet-36:1988.8,0,368,368,0;Applet-70:2290.95,960,64,64,0;Applet-68:2295.58,899.699,64,64,0;
-ItemGeometries-4096x1152=Applet-31:64,48,336,416,0;Applet-68:2960,192,448,448,0;Applet-36:3600,48,368,368,0;
+ItemGeometries-2259x1271=Applet-31:48,0,336,416,0;Applet-36:1888.02,0,368,368,0;Applet-68:2192.02,896.001,64,64,0;Applet-69:1808.32,512.01,448,384,0;
+ItemGeometries-4096x1152=Applet-31:64,48,336,416,0;Applet-68:3008,48,448,448,0;Applet-36:3600,48,368,368,0;
 ItemGeometries-5120x1440=
-ItemGeometriesHorizontal=Applet-31:64,48,336,416,0;Applet-68:2960,192,448,448,0;Applet-36:3600,48,368,368,0;
+ItemGeometriesHorizontal=Applet-31:64,48,336,416,0;Applet-68:3008,48,448,448,0;Applet-36:3600,48,368,368,0;
 activityId=fa8fc473-83d9-4841-b79f-2d5ae56f3262
 formfactor=0
 immutability=1
@@ -42,10 +42,15 @@ noteId=b298ffdc-09b5-4ff5-acca-8a2ed90749
 immutability=1
 plugin=org.kde.plasma.notes
 
+[Containments][1][Applets][68][Configuration]
+popupHeight=400
+popupWidth=560
+
 [Containments][1][Applets][68][Configuration][General]
-cursorPosition=96
+cursorPosition=23
 fontSize=12
 noteId=f00deb6f-edf2-4032-bd5e-d78e2c3a83
+scrollY=30
 
 [Containments][1][ConfigDialog]
 DialogHeight=630
@@ -79,8 +84,8 @@ immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][26][Applets][27][Configuration]
-popupHeight=587
-popupWidth=946
+popupHeight=662
+popupWidth=1021
 
 [Containments][26][Applets][27][Configuration][Appearance]
 dateDisplayFormat=BesideTime
@@ -102,8 +107,8 @@ immutability=1
 lastScreen=-1
 location=0
 plugin=org.kde.plasma.systemtray
-popupHeight=538
-popupWidth=538
+popupHeight=568
+popupWidth=568
 wallpaperplugin=org.kde.image
 
 [Containments][26][Applets][38][Applets][39]
@@ -195,8 +200,8 @@ immutability=1
 plugin=org.kde.plasma.timer
 
 [Containments][26][Applets][61][Configuration]
-popupHeight=490
-popupWidth=650
+popupHeight=550
+popupWidth=710
 
 [Containments][26][Applets][61][Configuration][ConfigDialog]
 DialogHeight=630
@@ -204,7 +209,7 @@ DialogWidth=810
 
 [Containments][26][Applets][61][Configuration][General]
 predefinedTimers=30,60,120,180,300,450,600,900,1200,1500,1800,2700,3600
-savedAt=2026,10,21,22,9,2.698
+savedAt=2026,11,10,15,11,26.074
 
 [Containments][26][General]
 AppletOrder=58;57;27;56;61;38
@@ -239,8 +244,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=589
-popupWidth=773
+popupHeight=574
+popupWidth=758
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630
@@ -296,7 +301,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][3][Applets][6][Configuration][General]
-launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/d4hr22dc4n21yhsfc9hzhmawy7vy04q2-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
+launchers=applications:org.kde.plasma-systemmonitor.desktop,preferred://filemanager,preferred://browser,file:///nix/store/iziqv1rwhmc81dr73qiziv98f9ilrpw0-system-path/share/applications/org.kde.kalk.desktop,applications:org.kde.konsole.desktop,applications:code.desktop,applications:steam.desktop
 
 [Containments][3][Applets][60]
 immutability=1
