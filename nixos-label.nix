@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "duplicity-backup-fix";
+  system.nixos.label = "hyfetch";
 }

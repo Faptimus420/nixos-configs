@@ -76,6 +76,8 @@ in {
   environment.systemPackages = with pkgs; [
     bash-language-server
     duplicity
+    fastfetch
+    hyfetch
     openrgb-with-all-plugins
 
     # Haskell

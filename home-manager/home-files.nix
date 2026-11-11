@@ -28,6 +28,7 @@ in
         source = symlink "${config-repo}/dconf";
         force = true;
       };
+      "hyfetch.json".source = symlink "${config-repo}/hyfetch.json";
       "OpenRGB/Default.orp".source = symlink "${config-repo}/openrgb/Default.orp";
       "OpenRGB/OpenRGB.json".source = symlink "${config-repo}/openrgb/OpenRGB.json";
       "OpenRGB/plugins/settings/EffectSettings.json".source = symlink "${config-repo}/openrgb/EffectSettings.json";
