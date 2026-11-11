@@ -23,119 +23,119 @@ ChangeSelectionColor=false
 Enable=true
 
 [WM]
-activeBackground=255,255,255
-activeBlend=35,38,41
-activeForeground=35,38,41
-inactiveBackground=255,255,255
-inactiveBlend=35,38,41
-inactiveForeground=35,38,41
+activeBackground=32,34,36
+activeBlend=252,252,252
+activeForeground=252,252,252
+inactiveBackground=32,34,36
+inactiveBlend=252,252,252
+inactiveForeground=252,252,252
 
 [Colors:Window]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Window:Inactive]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:View]
-BackgroundNormal=239,240,241
-ForegroundNormal=35,38,41
-BackgroundAlternate=239,240,241
+BackgroundNormal=41,45,50
+ForegroundNormal=252,252,252
+BackgroundAlternate=41,45,50
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:View:Inactive]
-BackgroundNormal=239,240,241
-ForegroundNormal=35,38,41
-BackgroundAlternate=239,240,241
+BackgroundNormal=41,45,50
+ForegroundNormal=252,252,252
+BackgroundAlternate=41,45,50
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Selection]
 BackgroundNormal=61,174,233
-ForegroundNormal=0,0,0
+ForegroundNormal=255,255,255
 BackgroundAlternate=61,174,233
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
-ForegroundActive=0,0,0
+ForegroundActive=255,255,255
 
 [Colors:Selection:Inactive]
 BackgroundNormal=61,174,233
-ForegroundNormal=0,0,0
+ForegroundNormal=255,255,255
 BackgroundAlternate=61,174,233
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
-ForegroundActive=0,0,0
+ForegroundActive=255,255,255
 
 [Colors:Button]
-BackgroundNormal=239,240,241
-ForegroundNormal=35,38,41
-BackgroundAlternate=239,240,241
+BackgroundNormal=41,45,50
+ForegroundNormal=252,252,252
+BackgroundAlternate=41,45,50
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Button:Inactive]
-BackgroundNormal=239,240,241
-ForegroundNormal=35,38,41
-BackgroundAlternate=239,240,241
+BackgroundNormal=41,45,50
+ForegroundNormal=252,252,252
+BackgroundAlternate=41,45,50
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Tooltip]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Tooltip:Inactive]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Header]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Header:Inactive]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Complementary]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233
 
 [Colors:Complementary:Inactive]
-BackgroundNormal=255,255,255
-ForegroundNormal=35,38,41
-BackgroundAlternate=255,255,255
+BackgroundNormal=32,34,36
+ForegroundNormal=252,252,252
+BackgroundAlternate=32,34,36
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=61,174,233

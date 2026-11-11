@@ -160,17 +160,18 @@ in
         options = [
           "compress=lzo"
           "noatime"
+          "discard=async"
         ];
       };
     "/home" =
       { device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
         fsType = "btrfs";
-        options = [ "subvol=home" "compress=zstd"];
+        options = [ "subvol=home" "compress=zstd" "discard=async" ];
       };
     "/nix" =
       { device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
         fsType = "btrfs";
-        options = [ "subvol=nix" "compress=zstd" "noatime" ];
+        options = [ "subvol=nix" "compress=zstd" "noatime" "discard=async" ];
       };
     "/boot" =
       { device = "/dev/disk/by-uuid/8C53-9F8D";

@@ -26,12 +26,6 @@ in {
           });
         })
       ];  # AWAITING: Overriding tests for the Python fastmcp package, needed by mcp-nixos, as there seems to be a bug at the moment preventing update
-      vscode = prev.vscode.overrideAttrs (old: {
-        postPatch = builtins.replaceStrings
-          [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
-          [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-          old.postPatch;
-      }); # AWAITING: Overriding the VsCode package to use the correct new path to the built-in ripgrep binary, as the old path is no longer valid in the latest versions of VsCode
     })
   ];
 

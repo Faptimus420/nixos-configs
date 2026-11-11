@@ -5,8 +5,8 @@ showTitle=false
 [Face-94051759765872][org.kde.ksysguard.processtable][General]
 columnDisplay={"command":"text","gpu_usage":"line","ioCharactersActuallyReadRate":"text","ioCharactersActuallyWrittenRate":"text","memory":"text","name":"text","netInbound":"hidden","netOutbound":"hidden","pid":"text","startTime":"text","usage":"lineScaled"}
 columnWidths=0.25,0.125,0.22166684688581315,0.14201989619377162,0.125,0.125,0.125
-sortColumn=name
-sortDirection=0
+sortColumn=usage
+sortDirection=
 sortedColumns=name,pid,startTime,command,memory,usage,gpu_usage,ioCharactersActuallyReadRate,ioCharactersActuallyWrittenRate
 userFilterMode=3
 

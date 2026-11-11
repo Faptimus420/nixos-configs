@@ -154,6 +154,21 @@
   # System services
   services = {
     nohang.enable = true; # nohang OOM killer
+
+    # Btrfs maintenance
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "quarterly";
+      fileSystems = [ "/" ];
+    };
+    beesd.filesystems.root = {
+      spec = "0fec85f4-c317-4678-be0a-85e33f55abca";
+      hashTableSizeMB = 1024;
+      verbosity = "crit";
+      extraOptions = [
+        "--thread-factor" "0.4"
+      ];
+    };
   };
 
   # systemd (system-level)
@@ -161,6 +176,7 @@
     # Timers
     timers = {
       "monthly-backup".timerConfig.Persistent = true;
+      "btrfs-rebalance".timerConfig.Persistent = true;
 
     };
     # Services
@@ -194,6 +210,23 @@
 
           exit $status
         '';
+      };
+      "btrfs-rebalance" = {
+        enable = true;
+        description = "Btrfs rebalance";
+        startAt = "semiannually";
+        serviceConfig = {
+          Type="oneshot";
+          User="root";
+          StandardOutput="journal";
+          StandardError="journal";
+          ExecStartPre="/run/current-system/sw/bin/systemctl stop beesd@root.service";
+          ExecStart="/run/current-system/sw/bin/btrfs balance start -dusage=50 -musage=50 /";
+          ExecStartPost="/run/current-system/sw/bin/systemctl start beesd@root.service";
+        };
+        unitConfig = {
+          RequiresMountsFor = "/";
+        };
       };
 
     };

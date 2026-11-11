@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "hyfetch";
+  system.nixos.label = "btrfs-maintenance";
 }

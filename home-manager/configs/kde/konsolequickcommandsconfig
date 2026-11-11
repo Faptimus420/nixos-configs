@@ -13,9 +13,9 @@ command=conda-shell
 name=Conda shell
 tooltip=
 
-[Default][NixOS GC]
+[Default][NixOS GC (all)]
 command=find /home/patrik -depth -name '*.xdgbackup' -exec rm -rf -- {} +\nsudo nix-collect-garbage -d\nnix-store --optimise
-name=NixOS GC
+name=NixOS GC (all)
 tooltip=
 
 [Default][NixOS GC (keep 2)]
