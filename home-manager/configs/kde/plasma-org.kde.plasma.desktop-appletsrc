@@ -6,9 +6,10 @@ RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][1]
 ItemGeometries-2259x1271=Applet-31:48,0,336,416,0;Applet-36:1888.02,0,368,368,0;Applet-68:2192.02,896.001,64,64,0;Applet-69:1808.32,512.01,448,384,0;
-ItemGeometries-4096x1152=Applet-31:64,48,336,416,0;Applet-68:3008,48,448,448,0;Applet-36:3600,48,368,368,0;
-ItemGeometries-5120x1440=
-ItemGeometriesHorizontal=Applet-31:64,48,336,416,0;Applet-68:3008,48,448,448,0;Applet-36:3600,48,368,368,0;
+ItemGeometries-3072x864=Applet-31:64,48,336,416,0;Applet-68:2624.08,48,448,448,0;Applet-36:2256.27,48,368,368,0;
+ItemGeometries-4096x1152=Applet-31:64,48,336,416,0;Applet-36:3600,48,368,368,0;
+ItemGeometries-5120x1440=Applet-31:64,48,336,416,0;Applet-68:3008,48,448,448,0;Applet-36:3600,48,368,368,0;
+ItemGeometriesHorizontal=Applet-31:64,48,336,416,0;Applet-36:3600,48,368,368,0;
 activityId=fa8fc473-83d9-4841-b79f-2d5ae56f3262
 formfactor=0
 immutability=1
@@ -37,20 +38,6 @@ DialogWidth=810
 cursorPosition=244
 fontSize=10
 noteId=b298ffdc-09b5-4ff5-acca-8a2ed90749
-
-[Containments][1][Applets][68]
-immutability=1
-plugin=org.kde.plasma.notes
-
-[Containments][1][Applets][68][Configuration]
-popupHeight=400
-popupWidth=560
-
-[Containments][1][Applets][68][Configuration][General]
-cursorPosition=66
-fontSize=12
-noteId=f00deb6f-edf2-4032-bd5e-d78e2c3a83
-scrollY=30
 
 [Containments][1][ConfigDialog]
 DialogHeight=630
@@ -85,7 +72,7 @@ plugin=org.kde.plasma.digitalclock
 
 [Containments][26][Applets][27][Configuration]
 popupHeight=721
-popupWidth=1081
+popupWidth=1111
 
 [Containments][26][Applets][27][Configuration][Appearance]
 dateDisplayFormat=BesideTime
@@ -201,8 +188,8 @@ immutability=1
 plugin=org.kde.plasma.timer
 
 [Containments][26][Applets][61][Configuration]
-popupHeight=640
-popupWidth=800
+popupHeight=625
+popupWidth=785
 
 [Containments][26][Applets][61][Configuration][ConfigDialog]
 DialogHeight=630
@@ -245,8 +232,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][3][Applets][4][Configuration]
-popupHeight=589
-popupWidth=773
+popupHeight=574
+popupWidth=758
 
 [Containments][3][Applets][4][Configuration][ConfigDialog]
 DialogHeight=630

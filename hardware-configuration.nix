@@ -154,19 +154,32 @@ in
 
   # fstab
   fileSystems = {
+    "/mnt/btrfs-root" = {
+      device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
+      fsType = "btrfs";
+      options = [ "subvolid=5" "noatime" "discard=async" ];
+    };
     "/" =
       { device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
         fsType = "btrfs";
         options = [
+          "subvol=rootfs"
           "compress=lzo"
           "noatime"
           "discard=async"
         ];
       };
-    "/home" =
+    "/persistent" = {
+      device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
+      fsType = "btrfs";
+      options = [ "subvol=persistent" "compress=zstd" "noatime" "discard=async" "nosuid" "nodev" ];
+      neededForBoot = true;
+    };
+    "/persistent/home" =
       { device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
         fsType = "btrfs";
         options = [ "subvol=home" "compress=zstd" "discard=async" ];
+        neededForBoot = true;
       };
     "/nix" =
       { device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
@@ -178,6 +191,17 @@ in
         fsType = "vfat";
         options = [ "fmask=0077" "dmask=0077" "noatime" ];
       };
+    "/var/lib/docker" = {
+      device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
+      fsType = "btrfs";
+      options = [ "subvol=docker" "noatime" "discard=async" ];
+    };
+    "/snapshots" = {
+      device = "/dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5";
+      fsType = "btrfs";
+      options = [ "subvol=snapshots" "noatime" "discard=async" ];
+    };
+
     "/media/SSD" = {
       device = "/dev/disk/by-uuid/1661eb50-1d2a-4399-a7d7-d6649d3ee70d";
       fsType = "ext4";
@@ -196,6 +220,7 @@ in
         "exec"
       ];
     };
+
     "/media/BackupDisk" = {
       device = "//REDACTED/Backup\\040Disk";
       fsType = "cifs";

@@ -8,6 +8,7 @@
   imports =
     [ ./nixos-label.nix
       ./hardware-configuration.nix
+      ./impermanence.nix
       ./libraries.nix
       ./home.nix
     ];
@@ -45,12 +46,6 @@
     };
   };
   hardware.amdgpu.initrd.enable = true;
-
-  # Set /tmp to tmpfs
-  boot.tmp = {
-    useTmpfs = true;
-    tmpfsSize = "16G";
-  };
 
   # zram
   zramSwap = {
@@ -243,9 +238,9 @@
           snapshot_preserve_min = "7d";
           target_preserve = "7d 4w 12m";
 
-          volume."/".subvolume = {
-            "." = {
-              snapshot_dir = "snapshots/root";
+          volume."/mnt/btrfs-root".subvolume = {
+            "persistent" = {
+              snapshot_dir = "snapshots/persistent";
               snapshot_create = "onchange";
             };
             home = {
@@ -312,6 +307,7 @@
   # sudoers
   security.sudo.extraConfig = ''
     Defaults timestamp_timeout=-1
+    Defaults lecture=never
   '';
 
   # Enable Flakes

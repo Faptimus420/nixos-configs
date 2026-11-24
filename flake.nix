@@ -38,6 +38,14 @@
       url = "github:visorcraft/Kensington_VeriMark_06cb-0088";
       flake = false;
     };
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   outputs = inputs@{ ... }: {
@@ -60,6 +68,7 @@
           modules = [
             ./configuration.nix
             inputs.lanzaboote.nixosModules.lanzaboote
+            inputs.impermanence.nixosModules.impermanence
 
             inputs.home-manager.nixosModules.home-manager {
               home-manager.sharedModules = [

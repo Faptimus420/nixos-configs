@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "btrfs-maintenance";
+  system.nixos.label = "impermanence";
 }
