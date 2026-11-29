@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "impermanence";
+  system.nixos.label = "noctalia";
 }

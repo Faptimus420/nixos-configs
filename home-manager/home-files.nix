@@ -40,36 +40,28 @@ in
         source = symlink "${config-repo}/qBittorrent.conf";
         force = true;
       };
-      "dolphinrc".source = symlink "${config-repo}/kde/dolphinrc";
       "katerc".source = symlink "${config-repo}/kde/katerc";
-      "kdeglobals".source = symlink "${config-repo}/kde/kdeglobals";
-      "kglobalshortcuts".source = symlink "${config-repo}/kde/kglobalshortcuts";
-      "knighttimerc".source = symlink "${config-repo}/kde/knighttimerc";
       "konsolequickcommandsconfig".source = symlink "${config-repo}/kde/konsolequickcommandsconfig";
-      "kscreenlockerrc".source = symlink "${config-repo}/kde/kscreenlockerrc";
-      "kwinrc".source = symlink "${config-repo}/kde/kwinrc";
-      "kwinrulesrc".source = symlink "${config-repo}/kde/kwinrulesrc";
       "kwriterc".source = symlink "${config-repo}/kde/kwriterc";
       "mimeapps.list" = {
-        source = symlink "${config-repo}/kde/mimeapps.list";
+        source = symlink "${config-repo}/mimeapps.list";
         force = true;
       };
-      "plasma-org.kde.plasma.desktop-appletsrc".source = symlink "${config-repo}/kde/plasma-org.kde.plasma.desktop-appletsrc";
-      "plasma-theme-masterrc".source = symlink "${config-repo}/kde/plasma-theme-masterrc";
-      "plasmakeyboardrc".source = symlink "${config-repo}/kde/plasmakeyboardrc";
-      "powerdevilrc".source = symlink "${config-repo}/kde/powerdevilrc";
+      "umbriel/config.toml".source = symlink "${config-repo}/noctalia/umbriel.toml";
+      "umbriel/noctalia.toml".source = symlink "${config-repo}/noctalia/umbriel_colors.toml";
+      #"umbriel/cursor.toml".source = symlink "${config-repo}/noctalia/umbriel_cursor.toml";
+      #"noctalia/config.toml".source = symlink "${config-repo}/noctalia/noctalia.toml";
+      "luciole/settings.toml".source = symlink "${config-repo}/noctalia/luciole.toml";
+      "luciole/colors.toml".source = symlink "${config-repo}/noctalia/luciole_colors.toml";
     };
     dataFile = {  # ~/.local/share
       "applications".source = symlink "${config-repo}/applications";
-      "color-schemes".source = symlink "${config-repo}/color-schemes";
       "konsole/Deafult profile.profile".source = symlink "${config-repo}/kde/Default profile.profile";
-      "kxmlgui5/dolphin/doplhinui.rc".source = symlink "${config-repo}/kde/dolphinui.rc";
-      "plasma_notes".source = symlink "${config-repo}/kde/plasma_notes";
-      "plasma-systemmonitor".source = symlink "${config-repo}/kde/plasma-systemmonitor";
-      "user-places.xbel" = {
-        source = symlink "${config-repo}/user-places.xbel";
-        force = true;
-      };
+      "luciole/scripts".source = symlink "${config-repo}/noctalia/luciole_scripts";
+    };
+    stateFile = { # ~/.local/state
+      "noctalia/settings.toml".source = symlink "${config-repo}/noctalia/noctalia.toml";
+      "noctalia/plugins/data/remo/noctes".source = symlink "${config-repo}/noctalia/noctes";
     };
   };
   #home.file = {}; # ~ generic files

@@ -6,11 +6,11 @@
     gcc
     graphviz
     libsForQt5.qt5ct
-    libsForQt5.qtstyleplugin-kvantum
     nixfmt
     nixd
     nodejs-slim
     piper
+    qt6Packages.qt6ct
     sbctl
     shellcheck
     uv

@@ -31,24 +31,6 @@
         "type": "github"
       }
     },
-    "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "flatpaks": {
       "locked": {
         "lastModified": 1795464912,
@@ -62,6 +44,26 @@
         "owner": "in-a-dil-emma",
         "ref": "latest",
         "repo": "declarative-flatpak",
+        "type": "github"
+      }
+    },
+    "greeter": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795931363,
+        "narHash": "sha256-MwXNUgUXWpfVziiDtLLW8KBDjZtte8lFRswTs7EhbeA=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "rev": "0c766c165c15fa990d316081e762044cbb3bdc65",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
         "type": "github"
       }
     },
@@ -133,6 +135,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795985740,
+        "narHash": "sha256-HK6+glRivTYln73EBP4KnFjl+cAnZbiTRFuXbI2cBKM=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "cd3f9cb052ef557dac1079c60404b80b75c585c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nix-vscode-extensions": {
       "inputs": {
         "nixpkgs": [
@@ -150,27 +172,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "type": "github"
-      }
-    },
-    "nixos-splash-plasma6": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1783119315,
-        "narHash": "sha256-ysgUKxa1+sn/xv3pB/slfVE4lv2ays70DbGTMrVLQ34=",
-        "owner": "nimrodium",
-        "repo": "nixos-splash-plasma6",
-        "rev": "859a79592e697a1d464afc4ba4d2948ac3f1ebbe",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nimrodium",
-        "repo": "nixos-splash-plasma6",
         "type": "github"
       }
     },
@@ -206,23 +207,55 @@
         "type": "github"
       }
     },
-    "plasma-theme-master": {
+    "noctalia": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-unstable"
         ]
       },
       "locked": {
-        "lastModified": 1792801259,
-        "narHash": "sha256-8iBFzXb+Gtuo6vwm/3qIAAh2+eABW7qdVBn3qaE9unw=",
-        "owner": "SonOfMithras",
-        "repo": "plasma-theme-master",
-        "rev": "f6d7859ee2c82d462352ad88405a027f3d596f9f",
+        "lastModified": 1795988306,
+        "narHash": "sha256-v7Yga+KLksom1PPAx9q7GE6z7PuelG9gVZaqsIu7HhE=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "3344e3df6f36c1926763cd13ebfb07d3d01f9f55",
         "type": "github"
       },
       "original": {
-        "owner": "SonOfMithras",
-        "repo": "plasma-theme-master",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
+    "noctalia-plugins-community": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796139385,
+        "narHash": "sha256-TsCpQ/Vi+Y6tqY8ynQRt7zK6EGQcVvXqrFCR8oRnm3E=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "998851f248e4a0ed11aff1ab25517a14d5bbd0c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
+    "noctalia-plugins-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796229279,
+        "narHash": "sha256-5qqK77+n9yBw3kJ1s8Y+1wu2KuWB4NJ3Pk+oO+0uBzg=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "a95508f19cb0656a18f3da54f89f25cee692300e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
         "type": "github"
       }
     },
@@ -251,14 +284,19 @@
     "root": {
       "inputs": {
         "flatpaks": "flatpaks",
+        "greeter": "greeter",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "lanzaboote": "lanzaboote",
+        "luciole": "luciole",
         "nix-vscode-extensions": "nix-vscode-extensions",
-        "nixos-splash-plasma6": "nixos-splash-plasma6",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "plasma-theme-master": "plasma-theme-master",
+        "noctalia": "noctalia",
+        "noctalia-plugins-community": "noctalia-plugins-community",
+        "noctalia-plugins-official": "noctalia-plugins-official",
+        "sidra": "sidra",
+        "umbriel": "umbriel",
         "verimarkDriver": "verimarkDriver"
       }
     },
@@ -283,18 +321,45 @@
         "type": "github"
       }
     },
-    "systems": {
+    "sidra": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "lastModified": 1796228454,
+        "narHash": "sha256-nZwY7JGhs+uxnP6YtYo18pkQWedhHZdrloKAebjUr6Y=",
+        "owner": "wimpysworld",
+        "repo": "sidra",
+        "rev": "10001515d9b3649f5951bd60d1f917e8c802ee33",
         "type": "github"
       },
       "original": {
-        "owner": "nix-systems",
-        "repo": "default",
+        "owner": "wimpysworld",
+        "ref": "latest",
+        "repo": "sidra",
+        "type": "github"
+      }
+    },
+    "umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
+      },
+      "locked": {
+        "lastModified": 1795993114,
+        "narHash": "sha256-cxyhTb4JseOMe9c5XYJo9/fkYTUJDwJODXfmtrDiltU=",
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
+        "rev": "9c2197db7d1fe9f7b0638f0e35397f046cfe7a33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "umbriel",
         "type": "github"
       }
     },
@@ -311,6 +376,27 @@
       "original": {
         "owner": "visorcraft",
         "repo": "Kensington_VeriMark_06cb-0088",
+        "type": "github"
+      }
+    },
+    "xdg-desktop-portal-umbriel": {
+      "inputs": {
+        "nixpkgs": [
+          "umbriel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795931367,
+        "narHash": "sha256-+cXBxE2PVXfpvwgTzD3j31jnoS7xneIcewqOUX6nLaY=",
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
+        "rev": "12a0bdca2d3bfdd0ba837d6e4aaed8d9840ec93a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "xdg-desktop-portal-umbriel",
         "type": "github"
       }
     }

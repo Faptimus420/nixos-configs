@@ -10,7 +10,7 @@ Show Url Nav Bar=false
 [KTextEditor Renderer]
 Animate Bracket Matching=false
 Auto Color Theme Selection=true
-Color Theme=Breeze Light
+Color Theme=Breeze Dark
 Line Height Multiplier=1
 Show Indentation Lines=false
 Show Whole Bracket Expression=false
@@ -19,5 +19,10 @@ Text Font Features=
 Word Wrap Marker=false
 
 [MainWindow]
+2 screens: Height=1322
+2 screens: Width=2521
 4096x1152 screen: Height=476
 4096x1152 screen: Width=1458
+
+[UiSettings]
+ColorScheme=BreezeDark

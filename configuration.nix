@@ -97,31 +97,34 @@
     };
   };
 
-  # Enable the KDE Plasma Desktop Environment.
-  services = {
-    displayManager.sddm.enable = true;
-    desktopManager.plasma6.enable = true;
-    xserver = {
-      enable = true;  # Enable X11 for compatibility.
-      xkb = {
-        layout = "us";
-        variant = "";
+  # DE / WM / DM (Noctalia / Umbriel / Greeter)
+  programs = {
+    umbriel.enable = true;
+    noctalia = {
+      enable = true;
+      package = null; # Install and configure the actual Noctalia package under home-manager
+    };
+  };
+  services.displayManager = {
+    defaultSession = "umbriel";
+    noctalia-greeter = {
+      enable = true;
+      passwordless-sync-users = [ "patrik" ];
+      settings = {
+        session.default = "umbriel";
+        keyboard.layout = "us";
+        user.default = "patrik";
+        appearance.scheme = "Synced";
+        appearance.password_style = "random";
+        appearance.font_family = "Gotham Rounded";
       };
     };
   };
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    elisa
-  ];
-  # Kvantum themes - could, in theory, be moved to user-level home-manager, but it's buggy, and what's the point if Plasma is system-level anyway?
+  security.pam.services.greetd.kwallet.enable = true;
   qt = {
     enable = true;
     platformTheme = "qt5ct";
-    style = "kvantum";
   };
-  environment.variables = {
-      #QT_QPA_PLATFORMTHEME = lib.mkForce "qt5ct";
-      QT_STYLE_OVERRIDE = lib.mkForce "";
-    }; # Needed, otherwise kvantum is broken
 
   # Extra env variables (system-level, cross-shell)
   #environment.variables = {};
@@ -148,6 +151,9 @@
 
   # System services
   services = {
+    gvfs.enable = true;
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
     nohang.enable = true; # nohang OOM killer
 
     # Btrfs maintenance

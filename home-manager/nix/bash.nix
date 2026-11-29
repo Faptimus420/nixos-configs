@@ -8,9 +8,9 @@
       HISTTIMEFORMAT="%F %T ";
     };
     initExtra = ''
-      if [ "$SHLVL" -eq 1 ]; then
-        hyfetch
-      fi
+      case "$(cat /proc/$PPID/comm 2>/dev/null)" in
+        *konsole*|sshd*) hyfetch ;;
+      esac
     '';
   };
 }

@@ -1,6 +1,6 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, unstable, nixos-splash-plasma6, plasma-theme-master, ... }:
+{ pkgs, unstable, config, noctalia-plugins-official, noctalia-plugins-community, sidra, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
@@ -36,7 +36,6 @@ in {
     # Firefox - keeping it system-level so that all users can use it, and because config is managed by Mozilla Sync anyway
     firefox = {
       enable = true;
-      nativeMessagingHosts.packages = [ pkgs.kdePackages.plasma-browser-integration ];
       preferences."widget.use-xdg-desktop-portal.file-picker" = 1;
     };
 
@@ -59,6 +58,12 @@ in {
 
     coolercontrol.enable = true;
   };
+
+  # Luciole
+  programs.luciole = {
+    enable = true;
+  };
+  xdg.portal.extraPortals = [ config.programs.luciole.package ];
 
   # Docker
   virtualisation.docker = {
@@ -92,14 +97,22 @@ in {
     rust-analyzer
   ] ++ (with pkgs.kdePackages; [
     # KDE packages
+    ark
+    breeze
     filelight
+    gwenview
     isoimagewriter
     kate
     kalk
     kjournald
     kmines
     kolourpaint
+    konsole
     ksystemlog
+    kwallet
+    kwalletmanager
+    kwallet-pam
+    okular
     partitionmanager
     qtwebengine
   ]);
@@ -109,11 +122,12 @@ in {
     home.packages = with pkgs; [
       caprine
       linssid
-      nixos-splash-plasma6
-      plasma-theme-master
       proton-vpn
       qbittorrent
+      sidra
       signal-desktop
+      fluent-icon-theme
+      kora-icon-theme
       vlc
       winboat
     ];
@@ -125,9 +139,61 @@ in {
       git.enable = true;
       home-manager.enable = true;
       vscode.enable = true;
+
+      # Noctalia plugins
+      noctalia = {
+        enable = true;
+        settings.plugins = {
+          enabled = [
+            "samuelskovbakke/calculator-plus"
+            "vn1k/cursor"
+            "liamwh/emoji-picker"
+            "vn1k/icons"
+            "knyrps/nix-search"
+            "omerfuyar/process-manager"
+            "remo/noctes"
+            "noctalia/timer"
+            "0rz0rz0rz/umbriel-settings"
+            "grassyloki/kwallet-secrets"
+          ];
+          source = [
+            {
+              name = "official";
+              kind = "path";
+              location = "${noctalia-plugins-official}";
+              enabled = true;
+            }
+            {
+              name = "community";
+              kind = "path";
+              location = "${noctalia-plugins-community}";
+              enabled = true;
+            }
+          ];
+        };
+        extraPackages = with pkgs; [
+          nix-search-tv
+          fzf
+          libqalculate
+          zenity
+          xdg-utils
+          libnotify
+          glib
+          (python313.withPackages (ps: with ps; [ tomlkit dbus-python pygobject3 ]))
+        ];
+      };
     };
 
     services = {
+      wayvnc = {
+        enable = true;
+        autoStart = true;
+        settings = {
+          address = "127.0.0.1";
+          port = 3389;
+        };
+      };
+
       flatpak = {
         enable = true;
 

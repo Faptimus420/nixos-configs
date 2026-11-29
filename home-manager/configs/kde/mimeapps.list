@@ -1,7 +1,0 @@
-[Added Associations]
-application/octet-stream=org.kde.kwrite.desktop;
-x-scheme-handler/geo=google-maps-geo-handler.desktop;
-
-[Default Applications]
-application/octet-stream=org.kde.kwrite.desktop;
-x-scheme-handler/geo=google-maps-geo-handler.desktop;

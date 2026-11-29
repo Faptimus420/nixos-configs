@@ -1,5 +1,5 @@
 # Home Manager config
-{ plasma-theme-master, ... }:
+{ ... }:
 
 {
   imports = [
@@ -29,28 +29,10 @@
 
       # services = {};  # User-level services
 
-      systemd.user = {  # User-level systemd units
-        services = {
-          "plasma-theme-master" = {
-            Unit = {
-              Description = "Plasma Theme Master daemon";
-              After = [ "graphical-session.target" ];
-              PartOf = [ "graphical-session.target" ];
-            };
-
-            Service = {
-              ExecStart = "${plasma-theme-master}/bin/plasma-theme-master daemon";
-              Restart = "on-failure";
-            };
-
-            Install = {
-              WantedBy = [ "graphical-session.target" ];
-            };
-          };
-
-        };
+      #systemd.user = {  # User-level systemd units
+        #services = {};
         #timers = {};
-      };
+      #};
     };
   };
 }

@@ -1,0 +1,14 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+background_opacity = 0.75
+chooser_show_hidden = true
+show_created_column = true
+show_hidden = true
+show_owner_column = true
+show_permanent_deletion = true
+show_preview = false
+show_size_caption = true
+thumbnail_policy = "all"
+hidden_last = true

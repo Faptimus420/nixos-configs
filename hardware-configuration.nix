@@ -295,7 +295,7 @@ in
   # Enable Bluetooth
   hardware.bluetooth = {
     enable = true;
-    powerOnBoot = false;
+    powerOnBoot = true;
   };
 
   # AMDGPU
@@ -355,6 +355,7 @@ in
       fprintAuth = false;
       kwallet.enable = true;
     };
+    greetd.fprintAuth = false;
     sudo.fprintAuth = true;
   };
 

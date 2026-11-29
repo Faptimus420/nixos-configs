@@ -92,7 +92,6 @@ in
         "/var/lib/fprint"
         "/var/lib/NetworkManager"
         "/var/lib/flatpak"
-        "/var/lib/sddm"
         "/var/lib/AccountsService"
         "/var/lib/pcrlock.d"
         "/var/lib/power-profiles-daemon"
@@ -132,19 +131,17 @@ in
       ".config/calibre"
       ".config/Caprine"
       ".config/Code"
+      ".config/gtk-3.0"
+      ".config/gtk-4.0"
       ".config/kalk"
       ".config/kate"
-      ".config/KDE"
-      ".config/kdedefaults"
-      ".config/Kvantum"
       ".config/libaccounts-glib"
       ".config/mozilla/firefox"
       ".config/org.coolercontrol.CoolerControl"
-      ".config/plasma-theme-master"
-      ".config/plasma-workspace"
       ".config/qBittorrent"
       ".config/qt5ct"
       ".config/qt6ct"
+      ".config/Sidra"
       ".config/Signal"
       ".config/unity3d/Spooky Doorway/The Seance of Blake Manor"
       ".config/vlc"
@@ -153,27 +150,19 @@ in
       { directory = ".gnupg"; mode = "0700"; }
       ".icons"
       ".local/state"
-      ".local/share/aurorae"
-      ".local/share/baloo"
-      ".local/share/dolphin"
       ".local/share/flatpak"
       ".local/share/fonts"
-      ".local/share/icons"
-      ".local/share/kactivitymanagerd"
-      ".local/share/klipper"
-      ".local/share/knewstuff3"
+      ".local/share/color-schemes"
       ".local/share/konsole"
-      ".local/share/krdpserver"
-      ".local/share/kscreen"
       ".local/share/kwalletd"
-      ".local/share/kxmlgui5"
+      #".local/share/noctalia"
       ".local/share/Opus Magnum"
-      ".local/share/plasma"
       ".local/share/qBittorrent"
       ".local/share/Steam"
       ".local/share/Tabletop Simulator"
       ".local/share/Trash"
       ".local/share/uv"
+      ".local/share/org.coolercontrol.CoolerControl"
       ".pki"
       { directory = ".ssh"; mode = "0700"; }
       ".steam"
@@ -185,31 +174,8 @@ in
       (symlink ".bash_history")
       (symlink ".claude.json")
       ".smbcreds"
-      (symlink ".config/fontconfig/fonts.conf")
-      (symlink ".config/bluedevilglobalrc")
-      (symlink ".config/breezerc")
-      (symlink ".config/filelightrc")
-      (symlink ".config/kaccessrc")
-      (symlink ".config/kactivitymanagerd-statsrc")
-      (symlink ".config/kactivitymanagerdrc")
       (symlink ".config/kcalcrc")
-      (symlink ".config/kcminputrc")
-      (symlink ".config/kglobalshortcutsrc")
-      (symlink ".config/kiorc")
-      (symlink ".config/klipperrc")
       (symlink ".config/konsolerc")
-      (symlink ".config/krdpserverrc")
-      (symlink ".config/kservicemenurc")
-      (symlink ".config/ksmserverrc")
-      (symlink ".config/ktimezonedrc")
-      (symlink ".config/ktrashrc")
-      (symlink ".config/kwinoutputconfig.json")
-      (symlink ".config/kxkbrc")
-      (symlink ".config/plasma-localerc")
-      (symlink ".config/plasmashellrc")
-      (symlink ".config/spectaclerc")
-      (symlink ".config/systemmonitorrc")
-      (symlink ".config/user-dirs.dirs")
       (symlink ".local/share/recently-used.xbel")
     ];
   };
