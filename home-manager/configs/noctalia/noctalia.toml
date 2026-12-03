@@ -7,24 +7,37 @@ spectrum_frame_rate = 120
 order = [ "Upper", "Lower" ]
 
     [bar.Lower]
-    center = [ "launcher", "widget_2", "taskbar" ]
+    center = [
+        "audio_visualizer_3",
+        "spacer_3",
+        "launcher",
+        "widget_2",
+        "spacer_4",
+        "taskbar",
+        "spacer_2",
+        "audio_visualizer_2"
+    ]
     enabled = true
     end = [
-        "audio_visualizer",
         "media",
         "weather",
+        "spacer_5",
         "CPU_usage",
         "CPU_temp",
+        "spacer_7",
         "GPU_usage",
         "GPU_temp",
+        "spacer_8",
         "RAM_usage",
-        "notifications"
+        "spacer_6",
+        "notifications",
+        "custom_button_2"
     ]
     font_family = "Gotham Rounded"
     font_weight = 400
     position = "bottom"
     scale = 1.5000000149011612
-    start = [ "workspaces", "clipboard", "widget", "color_picker", "widget_3" ]
+    start = [ "workspaces", "clipboard", "widget", "color_picker", "widget_3", "spacer_14", "bar" ]
     thickness = 48
 
         [bar.Lower.dead_zone]
@@ -32,19 +45,24 @@ order = [ "Upper", "Lower" ]
 
     [bar.Upper]
     end = [
-        "bar",
         "tray",
-        "volume",
+        "spacer_13",
         "power_profile",
         "battery",
         "bluetooth",
-        "keyboard_layout",
+        "spacer_12",
+        "bar_2",
         "network",
+        "spacer_11",
+        "keyboard_layout",
+        "spacer_10",
+        "volume",
+        "spacer_9",
         "control-center"
     ]
     font_family = "Gotham Rounded"
     scale = 1.2500000111758709
-    start = [ "active_window" ]
+    start = [ "active_window", "menubar" ]
     thickness = 38
 
         [bar.Upper.dead_zone]
@@ -80,18 +98,28 @@ width = 800
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000002" ]
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006",
+    "desktop-widget-0000000000000007",
+    "desktop-widget-0000000000000008",
+    "desktop-widget-0000000000000009"
+]
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
-    visible = false
+    visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 50.83984375
     box_width = 53.54296875
-    cx = 4063.376953125
-    cy = 31.876953125
+    cx = 4061.662109375
+    cy = 32.759765625
     output = "DP-3"
     placement_height = 1152.0
     placement_width = 4096.0
@@ -119,6 +147,123 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         background = false
         key = "nota-2"
 
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 194.84765625
+    cy = 765.8125
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        rotation_speed = 0.0
+        visualization_mode = "all"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 268.21875
+    cy = 988.94921875
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        album_art_background = true
+        audio_visualizer = false
+        layout = "horizontal"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 25.927734375
+    cy = 1128.203125
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = true
+        command = "umbriel msg workspace-previous"
+        glyph = "chevron-left-pipe"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 72.69921875
+    cy = 1128.203125
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        background = true
+        command = "umbriel msg window-focus-previous"
+        glyph = "chevron-left"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000007]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 4020.0
+    cy = 1128.203125
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+        background = true
+        command = "umbriel msg window-focus-next"
+        glyph = "chevron-right"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000008]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 4068.43359375
+    cy = 1128.203125
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000008.settings]
+        background = true
+        command = "umbriel msg workspace-next"
+        glyph = "chevron-right-pipe"
+        variant = "default"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000009]
+    box_height = 50.83984375
+    box_width = 53.54296875
+    cx = 32.69921875
+    cy = 32.759765625
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 4096.0
+    rotation = 0.0
+    type = "button"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000009.settings]
+        background = true
+        command = "noctalia msg panel-toggle 0rz0rz0rz/umbriel-settings:main"
+        glyph = "question-mark"
+        variant = "default"
+
 [dock]
 background_opacity = 0.74999998323619366
 icon_shadow = true
@@ -126,6 +271,9 @@ icon_size = 32
 launcher_position = "start"
 pinned = [ "firefox", "dev.noctalia.luciole", "org.kde.konsole", "code" ]
 show_dots = true
+
+[hooks]
+started = "protonvpn connect --country DK"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -294,6 +442,14 @@ panel_placement = "floating"
 panel_position = "bottom_right"
 save_path = "~/.local/share/sticky-notes"
 
+[plugin_settings."amancode22/global-menu"]
+show_app_name = false
+
+[plugin_settings."blackbartblues/audio-switcher"]
+audio-switcher_layer = "top"
+audio-switcher_placement = "floating"
+audio-switcher_position = "auto"
+
 [plugin_settings."liamwh/emoji-picker"]
 compact_layer = "top"
 compact_open_near_click = true
@@ -320,6 +476,10 @@ panel_layer = "top"
 theme_colors = false
 tilt = false
 
+[plugin_settings."riversyx/noctaproton-vpn"]
+panel_layer = "top"
+panel_placement = "floating"
+
 [plugin_settings."samuelskovbakke/calculator-plus"]
 panel_layer = "top"
 panel_placement = "floating"
@@ -337,6 +497,22 @@ angle_unit = "deg"
 panel_layer = "top"
 panel_placement = "floating"
 
+[plugins]
+enabled = [
+    "samuelskovbakke/calculator-plus",
+    "liamwh/emoji-picker",
+    "vn1k/icons",
+    "knyrps/nix-search",
+    "omerfuyar/process-manager",
+    "remo/noctes",
+    "noctalia/timer",
+    "0rz0rz0rz/umbriel-settings",
+    "grassyloki/kwallet-secrets",
+    "blackbartblues/audio-switcher",
+    "riversyx/noctaproton-vpn",
+    "amancode22/global-menu"
+]
+
 [shell]
 font_family = "Gotham Rounded"
 lang = "en"
@@ -346,6 +522,7 @@ screen_time_enabled = true
 settings_expand_all_groups = true
 settings_window_translucent = true
 time_format = "{:%H:%M:%S}"
+umbriel_audio_provider_enabled = true
 
     [shell.greeter_sync]
     auto_sync = true
@@ -402,6 +579,15 @@ transition = [ "fade" ]
     enabled = true
     interval_seconds = 3600
 
+    [wallpaper.default]
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+
+    [wallpaper.last]
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+
 [widget.CPU_temp]
 show_glyph = false
 stat = "cpu_temp"
@@ -430,23 +616,109 @@ stat = "ram_pct"
 type = "sysmon"
 
 [widget.audio_visualizer]
-width = 120
+bands = 64
+centered = false
+mirrored = false
+reversed = true
+width = 500
+
+[widget.audio_visualizer_2]
+bands = 64
+centered = false
+mirrored = false
+reversed = true
+type = "audio_visualizer"
+width = 500
+
+[widget.audio_visualizer_3]
+bands = 64
+centered = false
+mirrored = false
+type = "audio_visualizer"
+width = 500
 
 [widget.bar]
 type = "noctalia/timer:bar"
 
+[widget.bar_2]
+type = "riversyx/noctaproton-vpn:bar"
+
 [widget.clock]
 format = "{:%A, %d %B %Y %H:%M:%S}"
 
+[widget.custom_button_2]
+glyph = "window-minimize"
+type = "custom_button"
+
+    [widget.custom_button_2.actions]
+    left = "exec umbriel msg workspace-toggle-show-desktop"
+
 [widget.launcher]
-custom_image = "/home/patrik/.local/share/icons/Fluent-dark/scalable/apps/nix-snowflake.svg"
+custom_image = "/run/current-system/etc/profiles/per-user/patrik/share/icons/kora/apps/scalable/nix-snowflake.svg"
 
 [widget.media]
 hide_when_no_media = true
 show_progress = true
 
+[widget.menubar]
+type = "amancode22/global-menu:menubar"
+
 [widget.network]
 show_label = false
+
+[widget.spacer_10]
+length = 6
+type = "spacer"
+
+[widget.spacer_11]
+length = 6
+type = "spacer"
+
+[widget.spacer_12]
+length = 6
+type = "spacer"
+
+[widget.spacer_13]
+length = 12
+type = "spacer"
+
+[widget.spacer_14]
+length = 6
+type = "spacer"
+
+[widget.spacer_2]
+expand = true
+length = 50
+type = "spacer"
+
+[widget.spacer_3]
+expand = true
+length = 50
+type = "spacer"
+
+[widget.spacer_4]
+length = 12
+type = "spacer"
+
+[widget.spacer_5]
+length = 12
+type = "spacer"
+
+[widget.spacer_6]
+length = 12
+type = "spacer"
+
+[widget.spacer_7]
+length = 6
+type = "spacer"
+
+[widget.spacer_8]
+length = 6
+type = "spacer"
+
+[widget.spacer_9]
+length = 12
+type = "spacer"
 
 [widget.taskbar]
 focused_output_only = true

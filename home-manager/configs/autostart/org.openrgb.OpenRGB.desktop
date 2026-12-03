@@ -2,7 +2,7 @@
 Categories=Utility;
 Comment[en_DK]=Control RGB lighting
 Comment=Control RGB lighting
-Exec=openrgb --gui --startminimized -p /home/patrik/.config/OpenRGB/Default.orp
+Exec=openrgb --gui --startminimized -p Default
 GenericName[en_DK]=
 GenericName=
 Icon=org.openrgb.OpenRGB

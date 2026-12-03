@@ -5,11 +5,9 @@
   programs.vscode = {
     argvSettings."password-store" = "kwallet6";
     profiles.default = {
-      #keybindings = ./vscode/keybindings.json; # AWAITING: 26.05 has a JSON parsing bug
-      #userSettings = ./vscode/settings.json;
-      keybindings = builtins.fromJSON (builtins.readFile ./vscode/keybindings.json);
-      userSettings = builtins.fromJSON (builtins.readFile ./vscode/settings.json);
-      #mutableUserSettings = true;
+      keybindings = ./vscode/keybindings.json;
+      userSettings = ./vscode/settings.json;
+      mutableUserSettings = true;
       extensions = with vscode-extensions.vscode-marketplace-release; [
         mads-hartmann.bash-ide-vscode
         ms-python.black-formatter

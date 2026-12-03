@@ -11,7 +11,7 @@ Show Url Nav Bar=true
 [KTextEditor Renderer]
 Animate Bracket Matching=false
 Auto Color Theme Selection=true
-Color Theme=Breeze Light
+Color Theme=Vim Dark
 Line Height Multiplier=1
 Show Indentation Lines=false
 Show Whole Bracket Expression=false
@@ -22,6 +22,9 @@ Word Wrap Marker=false
 [MainWindow]
 4096x1152 screen: Height=761
 4096x1152 screen: Width=1966
+
+[UiSettings]
+ColorScheme=noctalia
 
 [filetree]
 editShade=30,78,103

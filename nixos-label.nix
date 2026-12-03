@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "noctalia";
+  system.nixos.label = "zokor";
 }

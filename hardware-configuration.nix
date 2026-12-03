@@ -1,7 +1,6 @@
 { config, lib, pkgs, modulesPath, verimarkDriver, ... }:
 
 let
-  # AWAITING: Custom libfprint driver for Kensington VeriMark
   libfprintVerimark = pkgs.libfprint.overrideAttrs (old: {
     pname = "libfprint-verimark";
 
@@ -21,6 +20,7 @@ let
       if not sources:
           sys.exit(f"No C sources found in {driver_dir}")
 
+      # Register driver sources (libfprint/meson.build)
       inner = Path("libfprint/meson.build")
       text = inner.read_text()
       anchor = "driver_sources = {\n"
@@ -41,30 +41,26 @@ let
 
       inner.write_text(text)
 
+      # Register driver + helper deps (meson.build, libfprint >= 1.94.100 layout).
+      # Non-optional entries in drivers_info are automatically part of
+      # default_drivers/all_drivers, so no all_drivers rewrite is needed.
       outer = Path("meson.build")
       text = outer.read_text()
 
-      helper_anchor = "driver_helper_mapping = {\n"
-      if helper_anchor not in text:
-          sys.exit(f"Could not find driver_helper_mapping in {outer}")
+      info_anchor = "drivers_info = {\n"
+      if info_anchor not in text:
+          sys.exit(f"Could not find drivers_info in {outer}")
 
-      if "'validity_0088' : [ 'openssl' ]" not in text:
+      if "'validity_0088':" not in text:
           text = text.replace(
-              helper_anchor,
-              helper_anchor + "    'validity_0088' : [ 'openssl' ],\n",
+              info_anchor,
+              info_anchor + "    'validity_0088': { 'helper': ['openssl'] },\n",
               1,
           )
 
-      all_anchor = "all_drivers = default_drivers + virtual_drivers"
-      all_modified = all_anchor + " + [ 'validity_0088' ]"
-
-      if all_modified not in text:
-          if all_anchor not in text:
-              sys.exit(f"Could not find the expected all_drivers assignment in {outer}")
-          text = text.replace(all_anchor, all_modified, 1)
-
       outer.write_text(text)
 
+      # Remove device from the unsupported-device allowlist
       hwdb_file = Path("libfprint/fprint-list-udev-hwdb.c")
       hwdb_text = hwdb_file.read_text()
 
@@ -77,7 +73,7 @@ let
 
       pattern = (
           r"(?m)^[ \t]*\{[ \t]*\.vid[ \t]*=[ \t]*0x06cb,"
-          r"[ \t]*\.pid[ \t]*=[ \t]*0x0088[ \t]*\},[ \t]*$"
+          r"[ \t]*\.pid[ \t]*=[ \t]*0x0088[ \t]*\},[ \t]*\n?"
       )
 
       allowlist, removed = re.subn(pattern, "", allowlist, count=1)
@@ -94,6 +90,7 @@ let
 
       print("Removed 06cb:0088 from the unsupported-device allowlist")
 
+      # Move the device's autosuspend entry under the custom driver
       autosuspend_file = Path("data/autosuspend.hwdb")
       autosuspend_text = autosuspend_file.read_text()
 
@@ -139,7 +136,7 @@ let
 
       print("Updated autosuspend metadata for validity-0088")
 
-      print("Registered validity_0088 and enabled it for -Ddrivers=all")
+      print("Registered validity_0088 in drivers_info")
       PY
     '';
   });
@@ -372,6 +369,7 @@ in
         rev = "8fa6e3e";
         hash = "sha256-0WSXcXDHn6GqIMfqcwNy/q5BX+cFhmcrT+k35q9iTCE=";
       };
+      patches = [];
     });
   };
 }

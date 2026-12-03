@@ -27,7 +27,9 @@
         stateVersion = "26.05";
       };
 
-      # services = {};  # User-level services
+      services = {
+        mpris-proxy.enable = true;
+      };  # User-level services
 
       #systemd.user = {  # User-level systemd units
         #services = {};

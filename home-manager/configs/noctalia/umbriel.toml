@@ -3,11 +3,11 @@
 files = []
 
 [include.optional]
-files = ["cursor.toml", "noctalia.toml"]
+files = ["cursor.toml", "/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml", "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml", "noctalia.toml"]
 
 # ------------------------------------------------------------------- session
 [general]
-autostart = ["noctalia"]
+autostart = ["/run/current-system/sw/libexec/pam_kwallet_init", "noctalia"]
 focus_on_activate = true
 honor_restored_maximize = true
 mod_key = "Alt"
@@ -23,6 +23,9 @@ hdr = "auto"
 bit_depth = 10
 vrr = "fullscreen"
 tearing = true
+sdr_transfer = "srgb"
+sdr_gamut = "srgb"
+sdr_white = 230.0
 
 [output."Samsung Electric Company SAMSUNG 0x01000E00"]
 enabled = false
@@ -64,6 +67,7 @@ font = "Gotham Rounded"
 [layout]
 gap = 0
 mode = "stacking"
+client_maximize = "edges"
 
 [layout.stacking]
 
@@ -84,10 +88,16 @@ max_displacement_px = 350.0
 pointer_response = 3.0
 
 [animation.windows_in]
-style = "zoom"
+style = "popin"
+effect = ""
 
 [animation.windows_out]
-style = "zoom"
+style = "fade"
+effect = ""
+
+# ------------------------------------------------------------------- effects
+[effects]
+border = "pulse"
 
 # --------------------------------------------------------------- hot corners
 [hot_corners.top_left]
@@ -96,7 +106,7 @@ delay_ms = 500
 # ------------------------------------------------------------------ keybinds
 [keybinds]
 # Applications and session
-"Super+Return" = {action = "spawn kconsole", repeat = false}
+"Super+Return" = {action = "spawn konsole", repeat = false}
 Super = "spawn noctalia msg panel-toggle launcher"
 
 # Media, volume and brightness keys from any input device, routed through the
@@ -190,7 +200,7 @@ Super = "spawn noctalia msg panel-toggle launcher"
 "Super+L" = "spawn noctalia msg session lock"
 "Super+V" = "spawn noctalia msg panel-toggle clipboard"
 "Ctrl+Shift+Escape" = "spawn noctalia msg panel-toggle omerfuyar/process-manager:panel"
-"PrintScreen" = "spawn noctalia msg screenshot-region"
+"Print" = "spawn noctalia msg screenshot-region"
 "Super+Shift+Left" = "column-move-to-output-left"
 "Super+Shift+Right" = "column-move-to-output-right"
 "Super+Shift+Up" = "column-move-to-output-up"

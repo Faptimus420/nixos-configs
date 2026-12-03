@@ -1,14 +1,25 @@
 schema_version = 1
 
 [browser]
+accessed_column_width = 156
 always_show_status_bar = true
 background_opacity = 0.75
 chooser_show_hidden = true
+created_column_width = 156
+group_column_width = 128
+hidden_last = true
+items_column_width = 96
+location_column_width = 260
+modified_column_width = 156
+name_column_width = 754
+owner_column_width = 128
+permissions_column_width = 112
 show_created_column = true
 show_hidden = true
 show_owner_column = true
 show_permanent_deletion = true
 show_preview = false
 show_size_caption = true
+size_column_width = 118
 thumbnail_policy = "all"
-hidden_last = true
+type_column_width = 152

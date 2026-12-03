@@ -25,7 +25,6 @@
     ];
     # Boot kernel modules
     initrd = {
-      systemd.enable = true;
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [ ];
     };
@@ -100,16 +99,13 @@
   # DE / WM / DM (Noctalia / Umbriel / Greeter)
   programs = {
     umbriel.enable = true;
-    noctalia = {
-      enable = true;
-      package = null; # Install and configure the actual Noctalia package under home-manager
-    };
+    #noctalia.enable = true;  # Configure Noctalia under home-manager
   };
   services.displayManager = {
     defaultSession = "umbriel";
     noctalia-greeter = {
       enable = true;
-      passwordless-sync-users = [ "patrik" ];
+      passwordlessSyncUsers = [ "patrik" ];
       settings = {
         session.default = "umbriel";
         keyboard.layout = "us";
@@ -125,6 +121,7 @@
     enable = true;
     platformTheme = "qt5ct";
   };
+  xdg.sounds.enable = true;
 
   # Extra env variables (system-level, cross-shell)
   #environment.variables = {};
@@ -133,7 +130,7 @@
   users.users."patrik" = {
     isNormalUser = true;
     description = "Patrik";
-    extraGroups = [ "networkmanager" "wheel" "docker" "gamemode" "render" "video" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "gamemode" "render" "video" "audio" ];
   };
 
   # Fonts

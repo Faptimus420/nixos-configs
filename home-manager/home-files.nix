@@ -29,13 +29,10 @@ in
         force = true;
       };
       "hyfetch.json".source = symlink "${config-repo}/hyfetch.json";
-      "OpenRGB/Default.orp".source = symlink "${config-repo}/openrgb/Default.orp";
       "OpenRGB/OpenRGB.json".source = symlink "${config-repo}/openrgb/OpenRGB.json";
       "OpenRGB/plugins/settings/EffectSettings.json".source = symlink "${config-repo}/openrgb/EffectSettings.json";
-      "OpenRGB/plugins/settings/MeasureSettings.json".source = symlink "${config-repo}/openrgb/MeasureSettings.json";
-      "OpenRGB/plugins/settings/effect-profiles/Default".source = symlink "${config-repo}/openrgb/Default";
-      "Proton/VPN/app-config.json".source = symlink "${config-repo}/protonvpn/app-config.json";
-      "Proton/VPN/settings.json".source = symlink "${config-repo}/protonvpn/settings.json";
+      "OpenRGB/profiles/Default.json".source = symlink "${config-repo}/openrgb/Default.json";
+      "Proton/VPN/settings.json".source = symlink "${config-repo}/proton/protonvpn.json";
       "qBittorrent/qBittorrent.conf" = {
         source = symlink "${config-repo}/qBittorrent.conf";
         force = true;
@@ -48,11 +45,9 @@ in
         force = true;
       };
       "umbriel/config.toml".source = symlink "${config-repo}/noctalia/umbriel.toml";
-      "umbriel/noctalia.toml".source = symlink "${config-repo}/noctalia/umbriel_colors.toml";
       #"umbriel/cursor.toml".source = symlink "${config-repo}/noctalia/umbriel_cursor.toml";
       #"noctalia/config.toml".source = symlink "${config-repo}/noctalia/noctalia.toml";
       "luciole/settings.toml".source = symlink "${config-repo}/noctalia/luciole.toml";
-      "luciole/colors.toml".source = symlink "${config-repo}/noctalia/luciole_colors.toml";
     };
     dataFile = {  # ~/.local/share
       "applications".source = symlink "${config-repo}/applications";

@@ -1,6 +1,6 @@
 # You can use https://search.nixos.org/ to find more packages (and options).
 
-{ pkgs, unstable, config, noctalia-plugins-official, noctalia-plugins-community, sidra, ... }:
+{ pkgs, lib, unstable, config, noctalia-plugins-official, noctalia-plugins-community, sidra, ... }:
 
 let # Overrides
   R_packages = pkgs.rWrapper.override{packages = with pkgs.rPackages; [
@@ -11,23 +11,10 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   # Insecure packages
-  nixpkgs.config.permittedInsecurePackages = [
-    "electron-40.10.5"  # Required by WinBoat
-  ];
+  #nixpkgs.config.permittedInsecurePackages = [];
 
   # Overlays
-  nixpkgs.overlays = [
-    (final: prev: {
-      coolercontrol = unstable.coolercontrol; # AWAITING: A newer version of coolercontrol is needed, only available on unstable for now
-      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-        (pyfinal: pyprev: {
-          fastmcp = pyprev.fastmcp.overridePythonAttrs (old: {
-            doCheck = false;
-          });
-        })
-      ];  # AWAITING: Overriding tests for the Python fastmcp package, needed by mcp-nixos, as there seems to be a bug at the moment preventing update
-    })
-  ];
+  #nixpkgs.overlays = [];
 
   services.flatpak.enable = true;
 
@@ -116,13 +103,14 @@ in {
     partitionmanager
     qtwebengine
   ]);
+  environment.pathsToLink = [ "/libexec" ];
 
   # User packages and home-manager programs - configs (.nix-based and dotfile-based) are done through config-files.nix
   home-manager.users.patrik = {
     home.packages = with pkgs; [
       caprine
       linssid
-      proton-vpn
+      proton-vpn-cli
       qbittorrent
       sidra
       signal-desktop
@@ -146,7 +134,6 @@ in {
         settings.plugins = {
           enabled = [
             "samuelskovbakke/calculator-plus"
-            "vn1k/cursor"
             "liamwh/emoji-picker"
             "vn1k/icons"
             "knyrps/nix-search"
@@ -155,6 +142,9 @@ in {
             "noctalia/timer"
             "0rz0rz0rz/umbriel-settings"
             "grassyloki/kwallet-secrets"
+            "blackbartblues/audio-switcher"
+            "riversyx/noctaproton-vpn"
+            "amancode22/global-menu"
           ];
           source = [
             {
@@ -171,16 +161,22 @@ in {
             }
           ];
         };
-        extraPackages = with pkgs; [
-          nix-search-tv
-          fzf
-          libqalculate
-          zenity
-          xdg-utils
-          libnotify
-          glib
-          (python313.withPackages (ps: with ps; [ tomlkit dbus-python pygobject3 ]))
-        ];
+        package = pkgs.symlinkJoin {
+          name = "noctalia";
+          paths = [ pkgs.noctalia ];
+          meta.mainProgram = "noctalia";
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = "wrapProgram $out/bin/noctalia --prefix PATH : ${lib.makeBinPath [
+            pkgs.nix-search-tv
+            pkgs.fzf
+            pkgs.libqalculate
+            pkgs.xdg-utils
+            pkgs.libnotify
+            pkgs.glib
+            pkgs.wtype
+            (pkgs.python313.withPackages (ps: with ps; [ tomlkit dbus-python pygobject3 ]))
+          ]}";
+        };
       };
     };
 

@@ -4,11 +4,11 @@
   description = "Extra system flakes";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,10 +42,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     noctalia-plugins-official = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
@@ -54,16 +50,8 @@
       url = "github:noctalia-dev/community-plugins";
       flake = false;
     };
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     luciole = {
       url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
@@ -90,16 +78,11 @@
             ./configuration.nix
             inputs.lanzaboote.nixosModules.lanzaboote
             inputs.impermanence.nixosModules.impermanence
-            inputs.noctalia.nixosModules.default
-            inputs.umbriel.nixosModules.default
             inputs.luciole.nixosModules.default
-            inputs.greeter.nixosModules.default
 
             inputs.home-manager.nixosModules.home-manager {
               home-manager.sharedModules = [
                 inputs.flatpaks.homeModules.default
-                inputs.noctalia.homeModules.default
-                inputs.umbriel.homeModules.default
                 inputs.luciole.homeModules.default
               ]; # Modules declared here available to Home-Manager, e.g. lanzaboote.nixosModules.lanzaboote
 

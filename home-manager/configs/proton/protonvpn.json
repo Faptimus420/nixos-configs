@@ -1,7 +1,6 @@
 {
     "protocol": "wireguard",
     "killswitch": 0,
-    "dns_custom_ips": [],
     "ipv6": true,
     "anonymous_crash_reports": false,
     "features": {
@@ -14,16 +13,16 @@
             "mode": "exclude",
             "config_by_mode": {
                 "exclude": {
-                    "mode": "exclude",
                     "app_paths": [
                         "/usr/bin/rclone"
                     ],
-                    "ip_ranges": []
+                    "ip_ranges": [],
+                    "mode": "exclude"
                 },
                 "include": {
-                    "mode": "include",
                     "app_paths": [],
-                    "ip_ranges": []
+                    "ip_ranges": [],
+                    "mode": "include"
                 }
             }
         }
