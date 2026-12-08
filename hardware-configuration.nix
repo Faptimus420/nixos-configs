@@ -351,6 +351,10 @@ in
     login = {
       fprintAuth = false;
       kwallet.enable = true;
+      rules.auth.fprintd = {
+        order = config.security.pam.services.login.rules.auth.unix.order + 10;
+        args = [ "timeout=99" ];
+      };
     };
     greetd.fprintAuth = false;
     sudo.fprintAuth = true;

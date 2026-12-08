@@ -28,7 +28,7 @@
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [ ];
     };
-    kernelModules = [ "kvm-amd" ];
+    kernelModules = [ "kvm-amd" "ntsync" ];
     extraModulePackages = [ ];
 
     # Secure Boot + TPM unlock
@@ -122,6 +122,7 @@
     platformTheme = "qt5ct";
   };
   xdg.sounds.enable = true;
+  services.speechd.enable = lib.mkForce false;
 
   # Extra env variables (system-level, cross-shell)
   #environment.variables = {};

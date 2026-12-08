@@ -11,3 +11,6 @@ Parent=FALLBACK/
 [Interaction Options]
 MiddleClickPasteMode=1
 UnderlineFilesEnabled=true
+
+[Scrolling]
+HistoryMode=2

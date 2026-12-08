@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "zokor";
+  system.nixos.label = "bugfixes";
 }

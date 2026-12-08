@@ -179,6 +179,7 @@ in
       ".smbcreds"
       (symlink ".config/kcalcrc")
       (symlink ".config/konsolerc")
+      ".config/umbriel/display.toml"
       (symlink ".local/share/recently-used.xbel")
     ];
   };

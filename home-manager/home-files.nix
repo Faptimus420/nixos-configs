@@ -59,7 +59,11 @@ in
       "noctalia/plugins/data/remo/noctes".source = symlink "${config-repo}/noctalia/noctes";
     };
   };
-  #home.file = {}; # ~ generic files
+  home.file = { # ~ generic files
+    # Custom scripts
+    "Scripts/backup".source = symlink "${config-repo}/scripts/backup";
+    "Scripts/displays".source = symlink "${config-repo}/scripts/displays";
+  };
 
   # Immutable
 

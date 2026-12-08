@@ -1,0 +1,32 @@
+[general]
+xwayland_primary_output = "HDMI-A-1"
+
+[output.HDMI-A-1]
+enabled = true
+focus_at_startup = false
+mode = "3840x2160@30"
+scale = 2.0
+position = [0, 1152]
+direct_scanout = true
+hdr = "auto"
+tearing = true
+cyclic_workspaces = true
+workspace_axis = "vertical"
+
+[output.DP-3]
+enabled = true
+focus_at_startup = true
+mode = "5120x1440@240"
+scale = 1.25
+position = [0, 0]
+direct_scanout = true
+hdr = "auto"
+bit_depth = 10
+vrr = "always"
+tearing = false
+sdr_white = 230.0
+cyclic_workspaces = true
+workspace_axis = "horizontal"
+
+[output.DP-2]
+enabled = false

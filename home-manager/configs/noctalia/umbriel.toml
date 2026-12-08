@@ -3,7 +3,7 @@
 files = []
 
 [include.optional]
-files = ["cursor.toml", "/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml", "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml", "noctalia.toml"]
+files = ["display.toml", "cursor.toml", "/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml", "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml", "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml", "noctalia.toml"]
 
 # ------------------------------------------------------------------- session
 [general]
@@ -12,23 +12,6 @@ focus_on_activate = true
 honor_restored_maximize = true
 mod_key = "Alt"
 xwayland_native_resolution = true
-xwayland_primary_output = "DP-3"
-
-# ------------------------------------------------------------------- outputs
-[output."Samsung Electric Company Odyssey G93SC HNTW802621"]
-focus_at_startup = true
-mode = "5120x1440@240"
-scale = 1.25
-hdr = "auto"
-bit_depth = 10
-vrr = "fullscreen"
-tearing = true
-sdr_transfer = "srgb"
-sdr_gamut = "srgb"
-sdr_white = 230.0
-
-[output."Samsung Electric Company SAMSUNG 0x01000E00"]
-enabled = false
 
 # --------------------------------------------------------------------- input
 [input.keyboard]
@@ -99,10 +82,6 @@ effect = ""
 [effects]
 border = "pulse"
 
-# --------------------------------------------------------------- hot corners
-[hot_corners.top_left]
-delay_ms = 500
-
 # ------------------------------------------------------------------ keybinds
 [keybinds]
 # Applications and session
@@ -120,11 +99,11 @@ Super = "spawn noctalia msg panel-toggle launcher"
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
 "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-
-# Focus and movement
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Focus and movement
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
@@ -135,11 +114,11 @@ Super = "spawn noctalia msg panel-toggle launcher"
 "Mod+L" = "window-focus-right"
 "Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
-
-# Window state and layout
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
+
+# Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
@@ -185,16 +164,16 @@ Super = "spawn noctalia msg panel-toggle launcher"
 "Mod+Shift+4" = "window-move-to-workspace 4"
 "Mod+Shift+5" = "window-move-to-workspace 5"
 "Mod+Shift+6" = "window-move-to-workspace 6"
-
-# Scratchpad
 "Mod+Shift+7" = "window-move-to-workspace 7"
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
 
-# Additional keybinds
+# Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# Additional keybinds
 "Alt+Tab" = "spawn noctalia msg window-switcher"
 "Super+Period" = "spawn noctalia msg panel-toggle liamwh/emoji-picker:wide"
 "Super+L" = "spawn noctalia msg session lock"
@@ -205,6 +184,14 @@ Super = "spawn noctalia msg panel-toggle launcher"
 "Super+Shift+Right" = "column-move-to-output-right"
 "Super+Shift+Up" = "column-move-to-output-up"
 "Super+Shift+Down" = "column-move-to-output-down"
+
+# Display config
+"Ctrl+Mod+1" = { action = "spawn ~/Scripts/displays/switch-displays.sh single", repeat = false }
+"Ctrl+Mod+2" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual-external", repeat = false }
+"Ctrl+Mod+3" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual-external-uneven", repeat = false }
+"Ctrl+Mod+4" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual", repeat = false }
+"Ctrl+Mod+5" = { action = "spawn ~/Scripts/displays/switch-displays.sh tv", repeat = false }
+"Ctrl+Mod+6" = { action = "spawn ~/Scripts/displays/switch-displays.sh remote", repeat = false }
 
 # -------------------------------------------------------------- window rules
 # Center the window picked in the overview, as column-center would.

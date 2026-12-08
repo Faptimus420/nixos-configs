@@ -37,7 +37,7 @@ order = [ "Upper", "Lower" ]
     font_weight = 400
     position = "bottom"
     scale = 1.5000000149011612
-    start = [ "workspaces", "clipboard", "widget", "color_picker", "widget_3", "spacer_14", "bar" ]
+    start = [ "workspaces", "clipboard", "widget", "color_picker", "widget_4", "widget_3", "spacer_14", "bar" ]
     thickness = 48
 
         [bar.Lower.dead_zone]
@@ -61,6 +61,7 @@ order = [ "Upper", "Lower" ]
         "control-center"
     ]
     font_family = "Gotham Rounded"
+    font_weight = 400
     scale = 1.2500000111758709
     start = [ "active_window", "menubar" ]
     thickness = 38
@@ -118,7 +119,7 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 50.83984375
     box_width = 53.54296875
-    cx = 4061.662109375
+    cx = 4061.662353515625
     cy = 32.759765625
     output = "DP-3"
     placement_height = 1152.0
@@ -233,7 +234,7 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000008]
     box_height = 0.0
     box_width = 0.0
-    cx = 4068.43359375
+    cx = 4068.433837890625
     cy = 1128.203125
     output = "DP-3"
     placement_height = 1152.0
@@ -299,6 +300,7 @@ pre_action_fade_seconds = 30
 address = "Skovlunde, Denmark"
 
 [lockscreen]
+allow_empty_password = true
 blur_intensity = 0.74999998323619366
 blurred_desktop = true
 grace_period_seconds = 60
@@ -466,6 +468,11 @@ browser_layer = "top"
 browser_open_near_click = true
 browser_placement = "floating"
 
+[plugin_settings."oldirtty/color_picker"]
+panel_layer = "top"
+panel_open_near_click = true
+panel_position = "auto"
+
 [plugin_settings."omerfuyar/process-manager"]
 panel_layer = "top"
 panel_placement = "floating"
@@ -479,6 +486,7 @@ tilt = false
 [plugin_settings."riversyx/noctaproton-vpn"]
 panel_layer = "top"
 panel_placement = "floating"
+refresh_interval = 60
 
 [plugin_settings."samuelskovbakke/calculator-plus"]
 panel_layer = "top"
@@ -496,22 +504,6 @@ sort_by = "mem"
 angle_unit = "deg"
 panel_layer = "top"
 panel_placement = "floating"
-
-[plugins]
-enabled = [
-    "samuelskovbakke/calculator-plus",
-    "liamwh/emoji-picker",
-    "vn1k/icons",
-    "knyrps/nix-search",
-    "omerfuyar/process-manager",
-    "remo/noctes",
-    "noctalia/timer",
-    "0rz0rz0rz/umbriel-settings",
-    "grassyloki/kwallet-secrets",
-    "blackbartblues/audio-switcher",
-    "riversyx/noctaproton-vpn",
-    "amancode22/global-menu"
-]
 
 [shell]
 font_family = "Gotham Rounded"
@@ -555,6 +547,7 @@ umbriel_audio_provider_enabled = true
     direction = "center"
 
     [shell.window_switcher]
+    current_workspace_only = true
     mru = true
 
 [theme]
@@ -580,13 +573,13 @@ transition = [ "fade" ]
     interval_seconds = 3600
 
     [wallpaper.default]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
 
     [wallpaper.last]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-d8ox5l.png"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
 
 [widget.CPU_temp]
 show_glyph = false
@@ -614,6 +607,11 @@ type = "sysmon"
 glyph = "cpu-2"
 stat = "ram_pct"
 type = "sysmon"
+
+[widget.active_window]
+capsule = true
+capsule_fill = "secondary_container"
+font_weight = 700
 
 [widget.audio_visualizer]
 bands = 64
@@ -644,7 +642,8 @@ type = "noctalia/timer:bar"
 type = "riversyx/noctaproton-vpn:bar"
 
 [widget.clock]
-format = "{:%A, %d %B %Y %H:%M:%S}"
+font_weight = 700
+format = "{:%A week %V, %d %B %Y %H:%M:%S}"
 
 [widget.custom_button_2]
 glyph = "window-minimize"
@@ -724,10 +723,13 @@ type = "spacer"
 focused_output_only = true
 hide_empty_workspaces = true
 item_spacing = 12
+only_active_workspace = true
 pinned = [ "dev.noctalia.luciole", "org.kde.konsole", "org.kde.kalk", "firefox", "code", "steam" ]
 show_all_outputs = true
 
 [widget.tray]
+capsule = true
+capsule_fill = "secondary_container"
 scale = 1.3
 
 [widget.volume]
@@ -741,6 +743,10 @@ type = "omerfuyar/process-manager:widget"
 
 [widget.widget_3]
 type = "samuelskovbakke/calculator-plus:widget"
+
+[widget.widget_4]
+glyph = "color-picker"
+type = "oldirtty/color_picker:widget"
 
 [widget.workspaces]
 hide_when_empty = true

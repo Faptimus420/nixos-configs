@@ -34,13 +34,24 @@ in {
       package = pkgs.steam.override {
         extraEnv = {
           # Global env vars
+          PROTON_ENABLE_WAYLAND = "1";
+          PROTON_FSR4_UPGRADE = "1";
+          PROTON_USE_PIPEWIRE = "1";
           GAMEMODERUN = "1";
         };
       };
+      extraCompatPackages = with pkgs; [
+        proton-ge-bin
+      ];
     };
     gamemode = {
       enable = true;
-      #settings = {};
+      settings = {
+        custom = {
+          start = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
+          end = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+        };
+      };
     };
 
     coolercontrol.enable = true;
@@ -145,6 +156,7 @@ in {
             "blackbartblues/audio-switcher"
             "riversyx/noctaproton-vpn"
             "amancode22/global-menu"
+            "oldirtty/color_picker"
           ];
           source = [
             {
@@ -174,6 +186,7 @@ in {
             pkgs.libnotify
             pkgs.glib
             pkgs.wtype
+            pkgs.hyprpicker
             (pkgs.python313.withPackages (ps: with ps; [ tomlkit dbus-python pygobject3 ]))
           ]}";
         };
