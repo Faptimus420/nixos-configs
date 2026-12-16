@@ -222,7 +222,7 @@ in
       device = "//REDACTED/Backup\\040Disk";
       fsType = "cifs";
       options = [
-        "credentials=/home/patrik/.smbcreds"
+        "credentials=${config.sops.secrets.smbcreds.path}"
         "users"
         "mfsymlinks"
         "_netdev"
@@ -235,7 +235,7 @@ in
       device = "//REDACTED/Media\\040Disk";
       fsType = "cifs";
       options = [
-        "credentials=/home/patrik/.smbcreds"
+        "credentials=${config.sops.secrets.smbcreds.path}"
         "users"
         "_netdev"
         "uid=1000"
@@ -247,7 +247,7 @@ in
       device = "//REDACTED/WD\\040Disk";
       fsType = "cifs";
       options = [
-        "credentials=/home/patrik/.smbcreds"
+        "credentials=${config.sops.secrets.smbcreds.path}"
         "users"
         "_netdev"
         "uid=1000"
@@ -307,6 +307,7 @@ in
     };
   };
   # ROCm
+  # AWAITING: Replace with the new TheRock
   nixpkgs.config.rocmSupport = true;
   environment = {
     systemPackages = with pkgs.rocmPackages; [

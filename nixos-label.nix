@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "bugfixes";
+  system.nixos.label = "sops";
 }

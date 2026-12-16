@@ -896,5 +896,8 @@
         "#[allow(clippy::too_many_lines)]"
     ],
     "nix.enableLanguageServer": true,
-    "nix.serverPath": "nixd"
+    "nix.serverPath": "nixd",
+    "sops.creationEnabled": false,
+    "workbench.localHistory.exclude": { "**/.decrypted~*": true },
+    "files.exclude": { "**/.decrypted~*": true }
 }

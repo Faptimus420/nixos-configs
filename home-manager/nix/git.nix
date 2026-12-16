@@ -5,7 +5,7 @@
     settings = {
       user = {
         name = "Faptimus420";
-        email = "patrik.zori@protonmail.com";
+        email = "56611735+Faptimus420@users.noreply.github.com";
       };
     };
   };

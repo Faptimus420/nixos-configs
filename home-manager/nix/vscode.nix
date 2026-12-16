@@ -38,6 +38,7 @@
         ms-vscode.remote-explorer
         rust-lang.rust-analyzer
         anthropic.claude-code
+        signageos.signageos-vscode-sops
       ];
     };
   };

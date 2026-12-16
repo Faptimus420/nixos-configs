@@ -2,7 +2,9 @@
 
 {
   programs.claude-code = {
-    #context = '''';
+    context = ''
+      When writing the Markdown execution plans, you may edit them when updates are needed. However, don't fully overwrite them with new contents when a big plan shift happens - make a new plan file instead.
+    '';
     lspServers = {
       nix = {
         command = "nixd";

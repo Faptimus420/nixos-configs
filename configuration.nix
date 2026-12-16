@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 
 {
   imports =
@@ -186,7 +186,10 @@
         startAt = "monthly";
         wants = [ "network-online.target" ];
         path = with pkgs; [ bash coreutils systemd duplicity gnupg ];
-        environment.HOME = "/root";
+        environment = {
+          HOME = "/root";
+          PASSPHRASE_FILE = config.sops.secrets.duplicity_passphrase.path;
+        };
         serviceConfig = {
           Type="oneshot";
           User="root";
@@ -261,6 +264,7 @@
   # Server
   services.openssh = {
     enable = true;
+    hostKeys = [ { path = "/etc/ssh/ssh_host_mldsa44_ed25519_key"; type = "mldsa44-ed25519"; } ];
     openFirewall = true;
     ports = [ 42069 ];
     settings = {
@@ -269,6 +273,9 @@
       MaxAuthTries = 3;
       X11Forwarding = true;
       PermitRootLogin = "no";
+      KexAlgorithms = [ "mlkem768x25519-sha256" "sntrup761x25519-sha512" ];
+      HostKeyAlgorithms = "ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert";
     };
   };
   users.users."patrik".openssh.authorizedKeys.keyFiles = [
@@ -278,26 +285,7 @@
   programs.ssh = {
     forwardX11 = true;
     extraConfig = ''
-      Host DISKSTATION
-        Hostname REDACTED
-        User REDACTED
-        IdentityFile /home/patrik/.ssh/DISKSTATION
-        Port REDACTED
-        PasswordAuthentication yes
-
-      Host TUF-AX3000
-        Hostname REDACTED
-        User REDACTED
-        IdentityFile /home/patrik/.ssh/routers
-        Port REDACTED
-        PasswordAuthentication no
-
-      Host RT-AC58U
-        Hostname REDACTED
-        User REDACTED
-        IdentityFile /home/patrik/.ssh/routers
-        Port REDACTED
-        PasswordAuthentication no
+      Include ${config.sops.secrets.ssh_lan_hosts.path}
     '';
   };
 
@@ -318,6 +306,26 @@
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     warn-dirty = false;
+  };
+
+  # sops-nix
+  sops = {
+    defaultSopsFile = ./assets/secrets/sops-nix.yaml;
+    age = {
+      keyFile = "/persistent/var/lib/sops-nix/key.txt";
+      sshKeyPaths = [];
+      generateKey = false;
+    };
+    gnupg.sshKeyPaths = [];
+
+    secrets = {
+      ssh_lan_hosts = { owner = "patrik"; mode = "0400"; };
+
+      smbcreds = { owner = "root"; mode = "0400"; };
+      duplicity_passphrase = { owner = "root"; mode = "0400"; };
+      ssh_DISKSTATION = { owner = "patrik"; mode = "0400"; path = "/home/patrik/.ssh/DISKSTATION"; };
+      ssh_routers = { owner = "patrik"; mode = "0400"; path = "/home/patrik/.ssh/routers"; };
+    };
   };
 
   # Copy the NixOS configuration file and link it from the resulting system

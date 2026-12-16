@@ -573,13 +573,13 @@ transition = [ "fade" ]
     interval_seconds = 3600
 
     [wallpaper.default]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
 
     [wallpaper.last]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-wypvkr.jpg"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
 
 [widget.CPU_temp]
 show_glyph = false

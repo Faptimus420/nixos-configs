@@ -1,3 +1,8 @@
+[Default][Age/sops PQ keygen]
+command=age -c age-keygen -pq -o <path>
+name=Age/sops PQ keygen
+tooltip=
+
 [Default][Btrfs disable CoW]
 command=sudo chattr +C /path
 name=Btrfs disable CoW

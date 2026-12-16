@@ -104,13 +104,8 @@ in
         "/root/.gnupg"
       ];
       files = [
-        "/etc/ssh/ssh_host_ed25519_key"
-        "/etc/ssh/ssh_host_rsa_key"
-        "/etc/ssh/ssh_host_ed25519_key.pub"
-        "/etc/ssh/ssh_host_rsa_key.pub"
         "/etc/ssh/ssh_host_mldsa44_ed25519_key"
         "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
-        "/root/.duplicity-passphrase"
         "/var/lib/OpenRGB/OpenRGB.json"
         "/var/lib/systemd/pcrlock.json"
       ];
@@ -146,6 +141,7 @@ in
       ".config/qt6ct"
       ".config/Sidra"
       ".config/Signal"
+      { directory = ".config/sops"; mode = "0700"; }
       ".config/unity3d/Spooky Doorway/The Seance of Blake Manor"
       ".config/vlc"
       ".config/winboat"
@@ -176,7 +172,6 @@ in
     files = [
       (symlink ".bash_history")
       (symlink ".claude.json")
-      ".smbcreds"
       (symlink ".config/kcalcrc")
       (symlink ".config/konsolerc")
       ".config/umbriel/display.toml"

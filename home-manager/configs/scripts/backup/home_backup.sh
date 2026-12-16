@@ -16,9 +16,10 @@ EXCLUDES=(
     "$SRC/.xsession-errors"
     "$SRC/.xsession-errors.old"
     "$SRC/.local/share/Trash"
+    "$SRC/.config/sops"
 )
 DATE=$(date +%F)
-export PASSPHRASE=$(< /root/.duplicity-passphrase)
+export PASSPHRASE=$(< "${PASSPHRASE_FILE}")
 
 # === Wait for NAS to become responsive (spin-up) ===
 TIMEOUT=30
@@ -43,10 +44,10 @@ done
 
 # === Run Duplicity ===
 echo "Starting Duplicity backup of /home/user to $DEST"
-duplicity backup --full-if-older-than 5M "${EXCLUDE_ARGS[@]}" "$SRC" "$DEST"
+duplicity backup --full-if-older-than 5M --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "${EXCLUDE_ARGS[@]}" "$SRC" "$DEST"
 
 # === Retention: Keep last 5 backups only ===
-duplicity remove-older-than 5M --force "$DEST"
+duplicity remove-older-than 5M --force --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "$DEST"
 
 unset PASSPHRASE
 echo "User backup completed successfully at $(date)."

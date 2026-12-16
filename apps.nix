@@ -71,11 +71,13 @@ in {
   };
 
   environment.systemPackages = with pkgs; [
+    age
     bash-language-server
     duplicity
     fastfetch
     hyfetch
     openrgb-with-all-plugins
+    sops
 
     # Haskell
     cabal-install
