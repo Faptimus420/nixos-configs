@@ -112,6 +112,10 @@
           "Read(//home/patrik/.ssh/**)"
           "Read(//home/patrik/.gnupg/**)"
           "Read(//home/patrik/.smbcreds)"
+          "Read(//home/patrik/.config/sops/**)"
+          "Read(//persistent/*)"
+          "Read(//snapshots/*)"
+          "Read(//mnt/old_roots)"
         ];
         defaultMode = "plan";
       };

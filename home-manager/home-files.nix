@@ -29,9 +29,6 @@ in
         force = true;
       };
       "hyfetch.json".source = symlink "${config-repo}/hyfetch.json";
-      "OpenRGB/OpenRGB.json".source = symlink "${config-repo}/openrgb/OpenRGB.json";
-      "OpenRGB/plugins/settings/EffectSettings.json".source = symlink "${config-repo}/openrgb/EffectSettings.json";
-      "OpenRGB/profiles/Default.json".source = symlink "${config-repo}/openrgb/Default.json";
       "Proton/VPN/settings.json".source = symlink "${config-repo}/proton/protonvpn.json";
       "qBittorrent/qBittorrent.conf" = {
         source = symlink "${config-repo}/qBittorrent.conf";

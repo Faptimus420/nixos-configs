@@ -1,6 +1,5 @@
 [Default Applications]
 application/toml=org.kde.kwrite.desktop
-
 x-scheme-handler/mailto=firefox.desktop;
 inode/directory=dev.noctalia.luciole.desktop;
 image/jpeg=org.kde.gwenview.desktop;
@@ -24,5 +23,11 @@ video/webm=vlc.desktop;
 video/x-matroska=vlc.desktop;
 video/ogg=vlc.desktop;
 text/plain=org.kde.kwrite.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=writer.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+text/x-shellscript=org.kde.kwrite.desktop
+
 [Added Associations]
 application/toml=org.kde.kwrite.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=writer.desktop;
+text/x-shellscript=org.kde.kwrite.desktop;

@@ -1,5 +1,5 @@
 { ... }:
 
 {
-  system.nixos.label = "sops";
+  system.nixos.label = "post-install_base";
 }

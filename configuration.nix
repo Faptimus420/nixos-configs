@@ -21,14 +21,14 @@
       efi.canTouchEfiVariables = true;
     };
     kernelParams = [
-      "video=DP-3:5120x1440@240"
+      "video=eDP-1:2496x1664@60"
     ];
     # Boot kernel modules
     initrd = {
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [ ];
     };
-    kernelModules = [ "kvm-amd" "ntsync" ];
+    kernelModules = [ "kvm-amd" ];
     extraModulePackages = [ ];
 
     # Secure Boot + TPM unlock
@@ -40,24 +40,13 @@
         pcrs = [ 0 2 3 4 7 ];
       };
       configurationLimit = 4; # Measured boot asserts <= 4 generations are preserved
-      autoGenerateKeys.enable = true;
-      autoEnrollKeys.enable = true;
     };
   };
   hardware.amdgpu.initrd.enable = true;
 
-  # zram
-  zramSwap = {
-    enable = true;
-    priority = 100;
-  };
-
-  # Linux kernel version
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
   # Networking
   networking = {
-    hostName = "SERENDIPITY"; # Define your hostname.
+    hostName = "HALCYON"; # Define your hostname.
     # wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
     # Configure network proxy if necessary
@@ -110,13 +99,24 @@
         session.default = "umbriel";
         keyboard.layout = "us";
         user.default = "patrik";
-        appearance.scheme = "Synced";
-        appearance.password_style = "random";
-        appearance.font_family = "Gotham Rounded";
+        appearance = {
+          scheme = "Synced";
+          password_style = "random";
+          font_family = "Gotham Rounded";
+        };
+        auth = {
+          allow_empty_password = true;
+          auto_start_pam = true;
+        };
+        output = {
+          height = 1664;
+          width = 2496;
+          refresh_rate = 60;
+          scale = 1.5;
+        };
       };
     };
   };
-  security.pam.services.greetd.kwallet.enable = true;
   qt = {
     enable = true;
     platformTheme = "qt5ct";
@@ -131,7 +131,7 @@
   users.users."patrik" = {
     isNormalUser = true;
     description = "Patrik";
-    extraGroups = [ "networkmanager" "wheel" "docker" "gamemode" "render" "video" "audio" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "render" "surface-control" ];
   };
 
   # Fonts
@@ -161,8 +161,8 @@
       fileSystems = [ "/" ];
     };
     beesd.filesystems.root = {
-      spec = "0fec85f4-c317-4678-be0a-85e33f55abca";
-      hashTableSizeMB = 1024;
+      spec = "9a470265-3895-4909-ae14-19d042fd07f6";
+      hashTableSizeMB = 256;
       verbosity = "crit";
       extraOptions = [
         "--thread-factor" "0.4"
@@ -175,6 +175,7 @@
     # Timers
     timers = {
       "monthly-backup".timerConfig.Persistent = true;
+      "weekly-backup".timerConfig.Persistent = true;
       "btrfs-rebalance".timerConfig.Persistent = true;
 
     };
@@ -182,7 +183,7 @@
     services = {
       "monthly-backup" = {
         enable = true;
-        description = "Monthly Duplicity backup";
+        description = "Monthly system Duplicity backup";
         startAt = "monthly";
         wants = [ "network-online.target" ];
         path = with pkgs; [ bash coreutils systemd duplicity gnupg ];
@@ -204,7 +205,40 @@
           start_time=$(date '+%Y-%m-%d %H:%M:%S')
           status=0
 
-          systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why="System backup in progress" bash -c '/home/patrik/Scripts/backup/home_backup.sh' || status=$?
+          systemd-inhibit --what=shutdown:sleep --who=SystemBackup --why="System backup in progress" bash -c '/home/patrik/Scripts/backup/persistent_backup.sh' || status=$?
+
+          if journalctl --since "$start_time" --grep='shutdown.*inhibited' --quiet; then
+            systemctl poweroff
+          fi
+
+          exit $status
+        '';
+      };
+      "weekly-backup" = {
+        enable = true;
+        description = "Weekly user Duplicity backup";
+        startAt = "weekly";
+        wants = [ "network-online.target" ];
+        path = with pkgs; [ bash coreutils systemd duplicity gnupg ];
+        environment = {
+          HOME = "/root";
+          PASSPHRASE_FILE = config.sops.secrets.duplicity_passphrase.path;
+        };
+        serviceConfig = {
+          Type="oneshot";
+          User="root";
+          StandardOutput="journal";
+          StandardError="journal";
+          ExecStartPre="/run/current-system/sw/bin/sleep 120";
+        };
+        unitConfig = {
+          RequiresMountsFor = "/media/BackupDisk";
+        };
+        script = ''
+          start_time=$(date '+%Y-%m-%d %H:%M:%S')
+          status=0
+
+          systemd-inhibit --what=shutdown:sleep --who=UserBackup --why="User backup in progress" bash -c '/home/patrik/Scripts/backup/home_backup.sh' || status=$?
 
           if journalctl --since "$start_time" --grep='shutdown.*inhibited' --quiet; then
             systemctl poweroff
@@ -241,9 +275,9 @@
         onCalendar = "daily";
         settings = {
           timestamp_format = "long";
-          snapshot_preserve = "7d 4w 12m";
-          snapshot_preserve_min = "7d";
-          target_preserve = "7d 4w 12m";
+          snapshot_preserve = "3d 4w";
+          snapshot_preserve_min = "3d";
+          target_preserve = "3d 4w";
 
           volume."/mnt/btrfs-root".subvolume = {
             "persistent" = {
@@ -261,31 +295,12 @@
   };
 
   # SSH
-  # Server
-  services.openssh = {
-    enable = true;
-    hostKeys = [ { path = "/etc/ssh/ssh_host_mldsa44_ed25519_key"; type = "mldsa44-ed25519"; } ];
-    openFirewall = true;
-    ports = [ 42069 ];
-    settings = {
-      PasswordAuthentication = false;
-      AllowUsers = [ "patrik" ];
-      MaxAuthTries = 3;
-      X11Forwarding = true;
-      PermitRootLogin = "no";
-      KexAlgorithms = [ "mlkem768x25519-sha256" "sntrup761x25519-sha512" ];
-      HostKeyAlgorithms = "ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert";
-      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert";
-    };
-  };
-  users.users."patrik".openssh.authorizedKeys.keyFiles = [
-    ./assets/keys/HALCYON.pub
-  ];
   # Client
   programs.ssh = {
     forwardX11 = true;
     extraConfig = ''
       Include ${config.sops.secrets.ssh_lan_hosts.path}
+      Include ${config.sops.secrets.ssh_SERENDIPITY.path}
     '';
   };
 
@@ -308,6 +323,20 @@
     warn-dirty = false;
   };
 
+  # OpenVPN client configs
+  services.openvpn = {
+    servers = {
+      home = {
+        config = ''
+          config ${config.sops.secrets."home.ovpn".path}
+          lladdr 02:5a:3c:7e:91:04
+        '';
+        updateResolvConf = true;
+        autoStart = false;
+      };
+    };
+  };
+
   # sops-nix
   sops = {
     defaultSopsFile = ./assets/secrets/sops-nix.yaml;
@@ -325,6 +354,12 @@
       duplicity_passphrase = { owner = "root"; mode = "0400"; };
       ssh_DISKSTATION = { owner = "patrik"; mode = "0400"; path = "/home/patrik/.ssh/DISKSTATION"; };
       ssh_routers = { owner = "patrik"; mode = "0400"; path = "/home/patrik/.ssh/routers"; };
+      ssh_SERENDIPITY = { owner = "patrik"; mode = "0400"; path = "/home/patrik/.ssh/SERENDIPITY"; };
+      "home.ovpn" = {
+        sopsFile = ./assets/secrets/home.ovpn;
+        format = "binary";
+        restartUnits = [ "openvpn-home.service" ];
+      };
     };
   };
 
@@ -350,5 +385,5 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }

@@ -23,6 +23,6 @@ rm -f "$MOUNT_POINT/.nas_check"
 echo "NAS is ready."
 
 #echo "Root backup status:"
-#duplicity collection-status "file:///media/BackupDisk/Monthly Backup/SERENDIPITY/root"
+#duplicity collection-status "file:///media/BackupDisk/Monthly Backup/HALCYON/root"
 echo "Home backup status:"
-duplicity collection-status "file:///media/BackupDisk/Monthly Backup/SERENDIPITY"
+duplicity collection-status "file:///media/BackupDisk/Monthly Backup/HALCYON"

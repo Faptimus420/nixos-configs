@@ -2,14 +2,13 @@
 
 # === Config ===
 SRC="/home/patrik"                                # Source user
-DEST="file:///media/BackupDisk/Monthly Backup/SERENDIPITY" # Destination path
+DEST="file:///media/BackupDisk/Weekly Backup/HALCYON/home" # Destination path
 MOUNT_POINT="/media/BackupDisk"
 EXCLUDES=(
     "$SRC/.cache"
     "$SRC/.ccache"
     "$SRC/.gvfs"
     "$SRC/.Private"
-    "$SRC/.steam/root"
     "$SRC/.var/app/*/cache"
     "$SRC/ProtonDrive"
     "$SRC/Calibre Library"
@@ -44,10 +43,10 @@ done
 
 # === Run Duplicity ===
 echo "Starting Duplicity backup of /home/user to $DEST"
-duplicity backup --full-if-older-than 5M --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "${EXCLUDE_ARGS[@]}" "$SRC" "$DEST"
+duplicity backup --full-if-older-than 1M --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "${EXCLUDE_ARGS[@]}" "$SRC" "$DEST"
 
-# === Retention: Keep last 5 backups only ===
-duplicity remove-older-than 5M --force --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "$DEST"
+# === Retention: Keep last month of backups only ===
+duplicity remove-older-than 1M --force --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "$DEST"
 
 unset PASSPHRASE
 echo "User backup completed successfully at $(date)."

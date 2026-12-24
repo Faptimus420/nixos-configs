@@ -1,23 +1,13 @@
 [general]
-xwayland_primary_output = "DP-3"
+xwayland_primary_output = "eDP-1"
 
-[output.DP-3]
+[output.eDP-1]
 enabled = true
 focus_at_startup = true
-mode = "5120x1440@240"
-scale = 1.25
+mode = "2496x1664@60"
+scale = 1.50
 position = [0, 0]
 direct_scanout = true
-hdr = "auto"
-bit_depth = 10
-vrr = "always"
 tearing = false
-sdr_white = 230.0
 cyclic_workspaces = true
 workspace_axis = "horizontal"
-
-[output.DP-2]
-enabled = false
-
-[output.HDMI-A-1]
-enabled = false

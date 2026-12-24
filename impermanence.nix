@@ -14,9 +14,9 @@ in
       serviceConfig.Type = "oneshot";
       wantedBy = [ "initrd.target" ];
       before = [ "sysroot.mount" ];
-      requires = [ "dev-mapper-luks\\x2d1cccd17a\\x2d731f\\x2d4fa0\\x2d9490\\x2dcc47c4f23cd5.device" ];
+      requires = [ "dev-mapper-luks\\x2d7b22f8ea\\x2dc986\\x2d456e\\x2db994\\x2de1b21c560b2a.device" ];
       after = [
-        "dev-mapper-luks\\x2d1cccd17a\\x2d731f\\x2d4fa0\\x2d9490\\x2dcc47c4f23cd5.device"
+        "dev-mapper-luks\\x2d7b22f8ea\\x2dc986\\x2d456e\\x2db994\\x2de1b21c560b2a.device"
         "local-fs-pre.target"
       ];
       script = let
@@ -24,7 +24,7 @@ in
         find = "${pkgs.findutils}/bin/find";
       in ''
         mkdir /btrfs_tmp
-        mount -t btrfs -o subvolid=5 /dev/mapper/luks-1cccd17a-731f-4fa0-9490-cc47c4f23cd5 /btrfs_tmp
+        mount -t btrfs -o subvolid=5 /dev/mapper/luks-7b22f8ea-c986-456e-b994-e1b21c560b2a /btrfs_tmp
         trap 'umount /btrfs_tmp' EXIT
         if [[ -e /btrfs_tmp/rootfs ]]; then
           mkdir -p /btrfs_tmp/old_roots
@@ -32,7 +32,7 @@ in
           mv /btrfs_tmp/rootfs "/btrfs_tmp/old_roots/$timestamp"
         fi
 
-        for i in $(${find} /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +5); do
+        for i in $(${find} /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +2); do
             ${btrfs} subvolume delete --recursive "$i"
         done
 
@@ -76,38 +76,38 @@ in
   };
 
   environment = {
-    etc."machine-id".text = "b3bbe6145074414da198e798f0a85031";
+    etc."machine-id".text = "017420613a7a46ed8c5ff693be1725f2";
     persistence."/persistent" = {
       enable = true;
       hideMounts = true;
       directories = [
+        "/var/cache/gaze"
         "/var/log"
+        "/var/lib/alsa"
         "/var/lib/bluetooth"
-        "/var/lib/coolercontrol"
+        "/var/lib/gaze"
         "/var/lib/nixos"
         "/var/lib/systemd/coredump"
         "/var/lib/systemd/timers"
         "/var/lib/systemd/rfkill"
         "/var/lib/sbctl"
-        "/var/lib/fprint"
         "/var/lib/NetworkManager"
+        "/var/lib/noctalia-greeter"
         "/var/lib/flatpak"
         "/var/lib/AccountsService"
         "/var/lib/pcrlock.d"
         "/var/lib/power-profiles-daemon"
         "/var/lib/upower"
-        "/var/lib/OpenRGB/profiles"
         #"/var/lib/cups"
         "/etc/NetworkManager/system-connections"
-        "/etc/coolercontrol"
         "/root/.cache/duplicity"
         "/root/.gnupg"
+        "/etc/gaze"
       ];
-      files = [
+      files = [ # Note: As these are bind mounts, these will technically be read-only (due to modifications being atomic), unless it's a symlink
         "/etc/ssh/ssh_host_mldsa44_ed25519_key"
         "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
-        "/var/lib/OpenRGB/OpenRGB.json"
-        "/var/lib/systemd/pcrlock.json"
+        (symlink "/var/lib/systemd/pcrlock.json")
       ];
     };
   };
@@ -121,7 +121,6 @@ in
       "Projects"
       "Scripts"
       "Templates"
-      "winboat"
       ".anaconda"
       ".cargo"
       ".claude"
@@ -134,17 +133,17 @@ in
       ".config/kalk"
       ".config/kate"
       ".config/libaccounts-glib"
+      ".config/libreoffice"
       ".config/mozilla/firefox"
-      ".config/org.coolercontrol.CoolerControl"
       ".config/qBittorrent"
       ".config/qt5ct"
       ".config/qt6ct"
       ".config/Sidra"
       ".config/Signal"
       { directory = ".config/sops"; mode = "0700"; }
-      ".config/unity3d/Spooky Doorway/The Seance of Blake Manor"
+      ".config/tigervnc"
+      ".config/umbriel"
       ".config/vlc"
-      ".config/winboat"
       ".dotnet"
       { directory = ".gnupg"; mode = "0700"; }
       ".icons"
@@ -155,27 +154,22 @@ in
       ".local/share/konsole"
       ".local/share/kwalletd"
       #".local/share/noctalia"
-      ".local/share/Opus Magnum"
       ".local/share/qBittorrent"
-      ".local/share/Steam"
-      ".local/share/Tabletop Simulator"
+      ".local/share/tigervnc"
       ".local/share/Trash"
       ".local/share/uv"
-      ".local/share/org.coolercontrol.CoolerControl"
       ".pki"
       { directory = ".ssh"; mode = "0700"; }
-      ".steam"
       ".var/app/io.github.aandrew_me.ytdn"
       ".vscode-shared"
-      ".winboat"
     ];
     files = [
       (symlink ".bash_history")
       (symlink ".claude.json")
       (symlink ".config/kcalcrc")
       (symlink ".config/konsolerc")
-      ".config/umbriel/display.toml"
       (symlink ".local/share/recently-used.xbel")
+      (symlink ".config/kwalletrc")
     ];
   };
 }

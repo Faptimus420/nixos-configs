@@ -126,7 +126,7 @@
     ],
     "terminal.integrated.fontLigatures.enabled": true,
     "editor.semanticTokenColorCustomizations": {
-        "[Dark Modern (OLED Black)]": {
+        "[Dark Modern]": {
             "enabled": true,
             "rules": {
                 "*.declaration": {
@@ -310,7 +310,7 @@
         }
     },
     "editor.tokenColorCustomizations": {
-        "[Dark Modern (OLED Black)]": {
+        "[Dark Modern]": {
             "textMateRules": [
                 {
                     "name": "Default text fallback",
@@ -866,7 +866,7 @@
     "http.useLocalProxyConfiguration": true,
     "workbench.editor.empty.hint": "hidden",
     "claudeCode.initialPermissionMode": "plan",
-    "workbench.colorTheme": "Dark Modern (OLED Black)",
+    "workbench.colorTheme": "Dark Modern",
     "telemetry.editStats.enabled": false,
     "containers.contexts.showInStatusBar": true,
     "containers.images.checkForOutdatedImages": false,

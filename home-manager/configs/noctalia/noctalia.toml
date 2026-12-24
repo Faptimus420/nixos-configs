@@ -1,32 +1,19 @@
 config_version = 20
 
 [audio]
-spectrum_frame_rate = 120
+spectrum_frame_rate = 30
 
 [bar]
 order = [ "Upper", "Lower" ]
 
     [bar.Lower]
-    center = [
-        "audio_visualizer_3",
-        "spacer_3",
-        "launcher",
-        "widget_2",
-        "spacer_4",
-        "taskbar",
-        "spacer_2",
-        "audio_visualizer_2"
-    ]
+    center = [ "audio_visualizer_3", "spacer_3", "launcher", "widget_2", "spacer_4", "taskbar", "spacer_5", "media" ]
     enabled = true
     end = [
-        "media",
-        "weather",
-        "spacer_5",
         "CPU_usage",
         "CPU_temp",
         "spacer_7",
         "GPU_usage",
-        "GPU_temp",
         "spacer_8",
         "RAM_usage",
         "spacer_6",
@@ -44,6 +31,7 @@ order = [ "Upper", "Lower" ]
         click_through = true
 
     [bar.Upper]
+    center = [ "clock", "spacer_2", "weather" ]
     end = [
         "tray",
         "spacer_13",
@@ -51,19 +39,20 @@ order = [ "Upper", "Lower" ]
         "battery",
         "bluetooth",
         "spacer_12",
-        "bar_2",
-        "network",
+        "bar_3",
+        "network_2",
         "spacer_11",
         "keyboard_layout",
         "spacer_10",
         "volume",
         "spacer_9",
+        "session",
         "control-center"
     ]
     font_family = "Gotham Rounded"
     font_weight = 400
-    scale = 1.2500000111758709
-    start = [ "active_window", "menubar" ]
+    scale = 1.250000011175871
+    start = [ "menubar" ]
     thickness = 38
 
         [bar.Upper.dead_zone]
@@ -71,6 +60,10 @@ order = [ "Upper", "Lower" ]
 
 [bluetooth]
 connect_when_enabled = true
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.09999999776482582
 
 [control_center]
 hidden_tabs = [ "monitor" ]
@@ -101,7 +94,6 @@ width = 800
 schema_version = 2
 widget_order = [
     "desktop-widget-0000000000000001",
-    "desktop-widget-0000000000000002",
     "desktop-widget-0000000000000003",
     "desktop-widget-0000000000000004",
     "desktop-widget-0000000000000005",
@@ -119,11 +111,11 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 50.83984375
     box_width = 53.54296875
-    cx = 4061.662353515625
-    cy = 32.759765625
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1626.771484375
+    cy = 36.419921875
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -133,29 +125,14 @@ widget_order = [
         glyph = "umbriel"
         variant = "default"
 
-    [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 343.8671875
-    box_width = 371.03515625
-    cx = 3760.056640625
-    cy = 338.546875
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
-    rotation = 0.0
-    type = "remo/noctes:note"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
-        background = false
-        key = "nota-2"
-
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 0.0
     box_width = 0.0
-    cx = 194.84765625
-    cy = 765.8125
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 209.470703125
+    cy = 641.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "fancy_audio_visualizer"
 
@@ -167,27 +144,28 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 0.0
     box_width = 0.0
-    cx = 268.21875
-    cy = 988.94921875
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 222.470703125
+    cy = 881.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "media_player"
 
         [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
         album_art_background = true
         audio_visualizer = false
+        hide_when_no_media = true
         layout = "horizontal"
 
     [desktop_widgets.widget.desktop-widget-0000000000000005]
     box_height = 0.0
     box_width = 0.0
-    cx = 25.927734375
-    cy = 1128.203125
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 20.0
+    cy = 1083.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -200,11 +178,11 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000006]
     box_height = 0.0
     box_width = 0.0
-    cx = 72.69921875
-    cy = 1128.203125
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 66.45703125
+    cy = 1083.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -217,11 +195,11 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000007]
     box_height = 0.0
     box_width = 0.0
-    cx = 4020.0
-    cy = 1128.203125
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1600.0
+    cy = 1083.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -234,11 +212,11 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000008]
     box_height = 0.0
     box_width = 0.0
-    cx = 4068.433837890625
-    cy = 1128.203125
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1644.0
+    cy = 1083.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -251,11 +229,11 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-0000000000000009]
     box_height = 50.83984375
     box_width = 53.54296875
-    cx = 32.69921875
-    cy = 32.759765625
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 39.685546875
+    cy = 36.419921875
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "button"
 
@@ -266,7 +244,7 @@ widget_order = [
         variant = "default"
 
 [dock]
-background_opacity = 0.74999998323619366
+background_opacity = 0.7499999832361937
 icon_shadow = true
 icon_size = 32
 launcher_position = "start"
@@ -274,7 +252,7 @@ pinned = [ "firefox", "dev.noctalia.luciole", "org.kde.konsole", "code" ]
 show_dots = true
 
 [hooks]
-started = "protonvpn connect --country DK"
+started = "sleep 20 && protonvpn connect"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -298,23 +276,23 @@ pre_action_fade_seconds = 30
 
 [location]
 address = "Skovlunde, Denmark"
+auto_locate = true
 
 [lockscreen]
 allow_empty_password = true
-blur_intensity = 0.74999998323619366
+blur_intensity = 0.7499999832361937
 blurred_desktop = true
-grace_period_seconds = 60
+fingerprint = false
 transition = [ "fade" ]
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
 widget_order = [
-    "lockscreen-login-box@DP-3",
-    "lockscreen-login-box@HDMI-A-1",
     "lockscreen-widget-0000000000000001",
     "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003"
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-login-box@eDP-1"
 ]
 
     [lockscreen_widgets.grid]
@@ -322,47 +300,18 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
-    box_height = 196.0
-    box_width = 816.0
-    cx = 2045.0
-    cy = 1006.4000244140625
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1920.0
-    cy = 1978.0
-    output = "HDMI-A-1"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    cx = 831.9999389648438
+    cy = 987.7032470703125
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -383,22 +332,22 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 0.0
     box_width = 0.0
-    cx = 3956.0
-    cy = 124.0
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1440.0
+    cy = 123.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "noctalia/timer:desktop"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 0.0
     box_width = 0.0
-    cx = 3956.0
-    cy = 290.0
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1440.0
+    cy = 317.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "sysmon"
 
@@ -410,11 +359,11 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
     box_height = 0.0
     box_width = 0.0
-    cx = 3956.0
-    cy = 432.0
-    output = "DP-3"
-    placement_height = 1152.0
-    placement_width = 4096.0
+    cx = 1440.0
+    cy = 473.0
+    output = "eDP-1"
+    placement_height = 1109.0
+    placement_width = 1664.0
     rotation = 0.0
     type = "sysmon"
 
@@ -444,13 +393,14 @@ panel_placement = "floating"
 panel_position = "bottom_right"
 save_path = "~/.local/share/sticky-notes"
 
-[plugin_settings."amancode22/global-menu"]
-show_app_name = false
-
 [plugin_settings."blackbartblues/audio-switcher"]
 audio-switcher_layer = "top"
 audio-switcher_placement = "floating"
 audio-switcher_position = "auto"
+
+[plugin_settings."gitgxldf1sh/proton-wireguard"]
+favorite_countries = [ "DK", "SK", "US", "CH" ]
+panel_placement = "floating"
 
 [plugin_settings."liamwh/emoji-picker"]
 compact_layer = "top"
@@ -459,9 +409,17 @@ compact_position = "auto"
 desktop_open_near_click = true
 wide_open_near_click = true
 
+[plugin_settings."muhammadessam/network-control"]
+panel_layer = "top"
+panel_open_near_click = true
+panel_position = "auto"
+refresh_seconds = 100
+
 [plugin_settings."noctalia/timer"]
+default_tab = "timer"
 panel_layer = "top"
 panel_placement = "floating"
+ring_timeout = 30
 
 [plugin_settings."noctalia/wallhaven"]
 browser_layer = "top"
@@ -482,11 +440,6 @@ default_color = "yellow"
 panel_layer = "top"
 theme_colors = false
 tilt = false
-
-[plugin_settings."riversyx/noctaproton-vpn"]
-panel_layer = "top"
-panel_placement = "floating"
-refresh_interval = 60
 
 [plugin_settings."samuelskovbakke/calculator-plus"]
 panel_layer = "top"
@@ -522,7 +475,7 @@ umbriel_audio_provider_enabled = true
     [shell.launcher]
     app_grid = true
     default_view = "pinned"
-    pinned = [ "firefox", "dev.noctalia.luciole", "org.kde.konsole", "caprine", "steam", "code", "winboat", "sidra" ]
+    pinned = [ "firefox", "dev.noctalia.luciole", "org.kde.konsole", "caprine", "code", "sidra" ]
 
     [shell.panel]
     clipboard_position = "auto"
@@ -554,14 +507,13 @@ umbriel_audio_provider_enabled = true
 builtin = "Nord"
 community_palette = "Oxocarbon"
 mode = "auto"
-pure_black_dark = true
 source = "wallpaper"
 terminal_colors = "standard"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "kcolorscheme", "luciole", "qt", "umbriel" ]
-    community_ids = [ "konsole" ]
+    community_ids = [ "libreoffice", "calibre", "qbittorrent", "konsole" ]
 
 [wallpaper]
 directory = "/home/patrik/Pictures/Wallpapers"
@@ -573,13 +525,13 @@ transition = [ "fade" ]
     interval_seconds = 3600
 
     [wallpaper.default]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-oglrv9.jpg"
 
     [wallpaper.last]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-oglrv9.jpg"
 
-    [wallpaper.monitors.DP-3]
-    path = "/home/patrik/Pictures/Wallpapers/wallhaven-qdowll.jpg"
+    [wallpaper.monitors.eDP-1]
+    path = "/home/patrik/Pictures/Wallpapers/wallhaven-oglrv9.jpg"
 
 [widget.CPU_temp]
 show_glyph = false
@@ -591,12 +543,6 @@ visualization = "none"
 glyph = "cpu"
 show_value = false
 type = "sysmon"
-
-[widget.GPU_temp]
-show_glyph = false
-stat = "gpu_temp"
-type = "sysmon"
-visualization = "none"
 
 [widget.GPU_usage]
 show_value = false
@@ -620,30 +566,22 @@ mirrored = false
 reversed = true
 width = 500
 
-[widget.audio_visualizer_2]
-bands = 64
-centered = false
-mirrored = false
-reversed = true
-type = "audio_visualizer"
-width = 500
-
 [widget.audio_visualizer_3]
-bands = 64
+bands = 32
 centered = false
 mirrored = false
 type = "audio_visualizer"
-width = 500
+width = 150
 
 [widget.bar]
 type = "noctalia/timer:bar"
 
-[widget.bar_2]
-type = "riversyx/noctaproton-vpn:bar"
+[widget.bar_3]
+type = "gitgxldf1sh/proton-wireguard:bar"
 
 [widget.clock]
 font_weight = 700
-format = "{:%A week %V, %d %B %Y %H:%M:%S}"
+format = "{:%A w%V, %d/%m/%Y %H:%M:%S}"
 
 [widget.custom_button_2]
 glyph = "window-minimize"
@@ -657,13 +595,19 @@ custom_image = "/run/current-system/etc/profiles/per-user/patrik/share/icons/kor
 
 [widget.media]
 hide_when_no_media = true
+max_length = 125
 show_progress = true
 
 [widget.menubar]
+bar_max_width = 350
 type = "amancode22/global-menu:menubar"
 
 [widget.network]
 show_label = false
+
+[widget.network_2]
+show_text = false
+type = "muhammadessam/network-control:network"
 
 [widget.spacer_10]
 length = 6
@@ -686,13 +630,9 @@ length = 6
 type = "spacer"
 
 [widget.spacer_2]
-expand = true
-length = 50
 type = "spacer"
 
 [widget.spacer_3]
-expand = true
-length = 50
 type = "spacer"
 
 [widget.spacer_4]
@@ -700,7 +640,6 @@ length = 12
 type = "spacer"
 
 [widget.spacer_5]
-length = 12
 type = "spacer"
 
 [widget.spacer_6]
@@ -724,7 +663,7 @@ focused_output_only = true
 hide_empty_workspaces = true
 item_spacing = 12
 only_active_workspace = true
-pinned = [ "dev.noctalia.luciole", "org.kde.konsole", "org.kde.kalk", "firefox", "code", "steam" ]
+pinned = [ "dev.noctalia.luciole", "org.kde.konsole", "org.kde.kalk", "firefox", "code" ]
 show_all_outputs = true
 
 [widget.tray]

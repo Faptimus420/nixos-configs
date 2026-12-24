@@ -25,36 +25,6 @@ in {
       enable = true;
       preferences."widget.use-xdg-desktop-portal.file-picker" = 1;
     };
-
-    # Steam - has to be system level to work
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-      package = pkgs.steam.override {
-        extraEnv = {
-          # Global env vars
-          PROTON_ENABLE_WAYLAND = "1";
-          PROTON_FSR4_UPGRADE = "1";
-          PROTON_USE_PIPEWIRE = "1";
-          GAMEMODERUN = "1";
-        };
-      };
-      extraCompatPackages = with pkgs; [
-        proton-ge-bin
-      ];
-    };
-    gamemode = {
-      enable = true;
-      settings = {
-        custom = {
-          start = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
-          end = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
-        };
-      };
-    };
-
-    coolercontrol.enable = true;
   };
 
   # Luciole
@@ -63,21 +33,15 @@ in {
   };
   xdg.portal.extraPortals = [ config.programs.luciole.package ];
 
-  # Docker
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = true;
-    storageDriver = "btrfs";
-  };
-
   environment.systemPackages = with pkgs; [
     age
     bash-language-server
     duplicity
     fastfetch
     hyfetch
-    openrgb-with-all-plugins
+    libreoffice
     sops
+    wget
 
     # Haskell
     cabal-install
@@ -85,7 +49,7 @@ in {
     ghc
 
     # R
-    R_packages  # List defined above - note that is is system-level, it should be base packages
+    R_packages  # List defined above - note that it is system-level, it should be base packages
 
     # Python
     conda
@@ -127,10 +91,10 @@ in {
       qbittorrent
       sidra
       signal-desktop
+      tigervnc
       fluent-icon-theme
       kora-icon-theme
       vlc
-      winboat
     ];
 
     programs = {
@@ -156,9 +120,10 @@ in {
             "0rz0rz0rz/umbriel-settings"
             "grassyloki/kwallet-secrets"
             "blackbartblues/audio-switcher"
-            "riversyx/noctaproton-vpn"
             "amancode22/global-menu"
             "oldirtty/color_picker"
+            "muhammadessam/network-control"
+            "gitgxldf1sh/proton-wireguard"
           ];
           source = [
             {
@@ -196,15 +161,6 @@ in {
     };
 
     services = {
-      wayvnc = {
-        enable = true;
-        autoStart = true;
-        settings = {
-          address = "127.0.0.1";
-          port = 3389;
-        };
-      };
-
       flatpak = {
         enable = true;
 

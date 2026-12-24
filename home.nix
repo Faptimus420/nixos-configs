@@ -24,7 +24,7 @@
         #sessionVariables = {};  # Extra env variables (user-level, cross-shell)
 
         # Initial Home Manager version
-        stateVersion = "26.05";
+        stateVersion = "26.11";
       };
 
       services = {

@@ -15,7 +15,7 @@ xwayland_native_resolution = true
 
 # --------------------------------------------------------------------- input
 [input.keyboard]
-numlock_toggle = true
+numlock_toggle = false
 layout = "us,dk,sk"
 variant = ",,qwerty"
 
@@ -28,10 +28,12 @@ theme = "breeze_cursors"
 enabled = false
 
 [input.touch]
-enabled = false
+enabled = true
+map_to_output = "eDP-1"
 
 [input.touchpad]
-enabled = false
+enabled = true
+sensitivity = 0.3500000000000001
 
 # ---------------------------------------------------------------- appearance
 [appearance.blur]
@@ -87,6 +89,7 @@ border = "pulse"
 # Applications and session
 "Super+Return" = {action = "spawn konsole", repeat = false}
 Super = "spawn noctalia msg panel-toggle launcher"
+"XF86PowerOff" = {action = "spawn noctalia msg panel-toggle session", repeat = false}
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -187,11 +190,6 @@ Super = "spawn noctalia msg panel-toggle launcher"
 
 # Display config
 "Ctrl+Mod+1" = { action = "spawn ~/Scripts/displays/switch-displays.sh single", repeat = false }
-"Ctrl+Mod+2" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual-external", repeat = false }
-"Ctrl+Mod+3" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual-external-uneven", repeat = false }
-"Ctrl+Mod+4" = { action = "spawn ~/Scripts/displays/switch-displays.sh dual", repeat = false }
-"Ctrl+Mod+5" = { action = "spawn ~/Scripts/displays/switch-displays.sh tv", repeat = false }
-"Ctrl+Mod+6" = { action = "spawn ~/Scripts/displays/switch-displays.sh remote", repeat = false }
 
 # -------------------------------------------------------------- window rules
 # Center the window picked in the overview, as column-center would.

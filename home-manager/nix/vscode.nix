@@ -12,10 +12,7 @@
         mads-hartmann.bash-ide-vscode
         ms-python.black-formatter
         streetsidesoftware.code-spell-checker
-        ms-azuretools.vscode-containers
-        binary-ink.dark-modern-oled-theme-set
         ms-toolsai.datawrangler
-        ms-azuretools.vscode-docker
         github.vscode-pull-request-github
         haskell.haskell
         haskell.language-haskell

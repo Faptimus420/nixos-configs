@@ -18,6 +18,16 @@ command=conda-shell
 name=Conda shell
 tooltip=
 
+[Default][Home VPN connect]
+command=sudo systemctl start openvpn-home
+name=Home VPN connect
+tooltip=
+
+[Default][Home VPN disconnect]
+command=sudo systemctl stop openvpn-home
+name=Home VPN disconnect
+tooltip=
+
 [Default][NixOS GC (all)]
 command=find /home/patrik -depth -name '*.xdgbackup' -exec rm -rf -- {} +\nsudo nix-collect-garbage -d\nnix-store --optimise
 name=NixOS GC (all)
@@ -34,17 +44,17 @@ name=NixOS list generations
 tooltip=
 
 [Default][NixOS rebuild]
-command=nixos-rebuild switch --sudo --flake /etc/nixos#SERENDIPITY
+command=nixos-rebuild switch --sudo --flake /etc/nixos#HALCYON
 name=NixOS rebuild
 tooltip=
 
 [Default][NixOS rollback]
-command=nixos-rebuild switch --sudo --rollback --flake /etc/nixos#SERENDIPITY\n
+command=nixos-rebuild switch --sudo --rollback --flake /etc/nixos#HALCYON\n
 name=NixOS rollback
 tooltip=
 
 [Default][NixOS update]
-command=(\n  set -e\n  cd /home/patrik/Projects/NixOS\n  backup=$(mktemp) \n  cp "nixos-label.nix" "$backup"\n  trap 'cp "$backup" "nixos-label.nix"' EXIT\n  printf '{...}: {system.nixos.label = "updates";}' > "nixos-label.nix"\n  nix flake update\n  nixos-rebuild boot --sudo --flake /etc/nixos#SERENDIPITY\n  sudo nix-collect-garbage --delete-older-than 90d\n  nix-store --optimise\n)
+command=(\n  set -e\n  cd /home/patrik/Projects/NixOS\n  backup=$(mktemp) \n  cp "nixos-label.nix" "$backup"\n  trap 'cp "$backup" "nixos-label.nix"' EXIT\n  printf '{...}: {system.nixos.label = "updates";}' > "nixos-label.nix"\n  nix flake update\n  nixos-rebuild boot --sudo --flake /etc/nixos#HALCYON\n  sudo nix-collect-garbage --delete-older-than 90d\n  nix-store --optimise\n)
 name=NixOS update
 tooltip=
 

@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+# === Config ===
+SRC="/persistent"                                # Source user
+DEST="file:///media/BackupDisk/Monthly Backup/HALCYON/persistent" # Destination path
+MOUNT_POINT="/media/BackupDisk"
+EXCLUDES=(
+    "$SRC/home"
+    "$SRC/var/cache"
+)
+DATE=$(date +%F)
+export PASSPHRASE=$(< "${PASSPHRASE_FILE}")
+
+# === Wait for NAS to become responsive (spin-up) ===
+TIMEOUT=30
+COUNT=0
+while ! touch "$MOUNT_POINT/.nas_check" 2>/dev/null; do
+    if (( COUNT >= TIMEOUT )); then
+        echo "Error: NAS is mounted but not responsive after $TIMEOUT seconds."
+        exit 1
+    fi
+
+# === Build exclude options ===
+EXCLUDE_ARGS=()
+for path in "${EXCLUDES[@]}"; do
+    EXCLUDE_ARGS+=(--exclude "$path")
+done
+    sleep 1
+    ((COUNT++))
+done
+rm -f "$MOUNT_POINT/.nas_check"
+
+echo "NAS is ready."
+
+# === Build exclude options ===
+EXCLUDE_ARGS=()
+for path in "${EXCLUDES[@]}"; do
+    EXCLUDE_ARGS+=(--exclude "$path")
+done
+
+# === Run Duplicity ===
+echo "Starting Duplicity backup of /persistent to $DEST"
+duplicity backup --full-if-older-than 5M --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "${EXCLUDE_ARGS[@]}" "$SRC" "$DEST"
+
+# === Retention: Keep last 5 backups only ===
+duplicity remove-older-than 5M --force --gpg-options "--cipher-algo=AES256 --s2k-digest-algo=SHA512" "$DEST"
+
+unset PASSPHRASE
+echo "System backup completed successfully at $(date)."
